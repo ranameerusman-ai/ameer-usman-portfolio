@@ -1,4 +1,1 @@
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": true
-}
+{"$schema":"https://openapi.vercel.sh/vercel.json","cleanUrls":true,"rewrites":[{"destination":"/index.html","source":"/services"},{"destination":"/index.html","source":"/case-studies"},{"destination":"/index.html","source":"/about"},{"destination":"/index.html","source":"/blog"},{"destination":"/index.html","source":"/blog/(.*)"},{"destination":"/index.html","source":"/contact"}]}
