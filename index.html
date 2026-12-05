@@ -246,9 +246,8 @@
     [data-theme="dark"] .btn-primary:hover{background:var(--teal-bright)}
     .btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:var(--shadow-sm)}
     .btn-ghost:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-2px)}
-    .btn-amber{background:var(--amber);color:#fff;box-shadow:0 10px 24px -8px color-mix(in srgb, var(--amber) 55%, transparent)}
+    .btn-amber{background:var(--amber);color:var(--deep-2);box-shadow:0 10px 24px -8px color-mix(in srgb, var(--amber) 55%, transparent)}
     .btn-amber:hover{filter:brightness(1.06);transform:translateY(-2px)}
-    [data-theme="dark"] .btn-amber{color:var(--deep)}
     .btn-sm{padding:9px 18px;min-height:42px;font-size:14px}
     .nav-links a.btn-primary{color:#fff}
     [data-theme="dark"] .nav-links a.btn-primary{color:var(--deep)}
@@ -566,7 +565,7 @@
 
     footer{border-top:1px solid var(--line);padding:32px 0 40px}
     .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:14px}
-    .foot a{color:var(--muted);text-decoration:none;font-weight:600}
+    .foot a{color:var(--muted);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px;padding:0 3px}
     .foot a:hover{color:var(--teal)}
 
     /* ---------- Scroll reveal (progressive enhancement) ---------- */
@@ -613,7 +612,7 @@
       transition:transform .25s var(--ease), box-shadow .25s var(--ease);
     }
     .testi:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-    .testi .qmark{font-family:"Newsreader",Georgia,serif;font-size:44px;line-height:.6;color:var(--teal-bright);font-style:italic}
+    .testi .qmark{font-family:"Newsreader",Georgia,serif;font-size:44px;line-height:.6;color:var(--teal);font-style:italic}
     .testi blockquote{margin:0;font-size:16.5px;line-height:1.65;color:var(--ink)}
     .testi figcaption{margin-top:auto;font-size:14px;color:var(--muted)}
     .testi figcaption b{display:block;font-family:"Archivo",sans-serif;color:var(--ink);font-size:15px}
@@ -862,6 +861,76 @@
     @media (max-width:960px){.profile-grid{grid-template-columns:1fr}.profile-photo{max-width:380px}}
     @media (max-width:680px){.toc-list{grid-template-columns:1fr}.toc{padding:22px 20px}.post-head{padding:24px 22px 0}.post-full.featured .post-head{padding:24px 22px 20px}.post-body{padding:10px 22px 28px}}
 
+    /* ---------- Free Audit popup ---------- */
+    body.modal-open{overflow:hidden}
+    .modal-backdrop{
+      position:fixed;inset:0;z-index:100;overflow-y:auto;
+      background:color-mix(in srgb, var(--deep-2) 66%, transparent);
+      -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+      display:flex;align-items:flex-start;justify-content:center;padding:28px 16px;
+    }
+    .modal-backdrop[hidden]{display:none}
+    .audit-modal{
+      background:var(--surface);color:var(--ink);border:1px solid var(--line);
+      border-radius:24px;box-shadow:var(--shadow-lg);width:100%;max-width:600px;
+      margin:auto;padding:32px 34px 30px;position:relative;
+      animation:modal-in .28s var(--ease);
+    }
+    @keyframes modal-in{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+    .audit-modal-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:6px}
+    .audit-modal-head h2{font-size:clamp(23px,3.4vw,28px);font-weight:800;flex:1}
+    .audit-close{
+      flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+      background:var(--chip);color:var(--ink);cursor:pointer;font-size:17px;line-height:1;
+      display:inline-flex;align-items:center;justify-content:center;
+      transition:border-color .18s,color .18s;
+    }
+    .audit-close:hover{border-color:var(--teal);color:var(--teal)}
+    .audit-intro{color:var(--muted);font-size:15.5px;line-height:1.6;margin:0 0 22px}
+    .audit-form{display:grid;gap:14px}
+    .audit-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .audit-form label{font-size:13.5px;font-weight:600;color:var(--ink);display:grid;gap:6px}
+    .audit-form .opt{color:var(--faint);font-weight:500}
+    .audit-form input,.audit-form textarea{
+      background:var(--bg);border:1.5px solid var(--line);border-radius:12px;color:var(--ink);
+      padding:12px 14px;width:100%;font-size:15.5px;transition:border-color .18s;
+    }
+    .audit-form textarea{min-height:84px;resize:vertical}
+    .audit-form input:focus,.audit-form textarea:focus{border-color:var(--teal);outline:none}
+    .audit-form input::placeholder,.audit-form textarea::placeholder{color:var(--faint)}
+    .audit-form .invalid{border-color:#DC2626 !important}
+    .audit-field{display:grid;gap:6px}
+    .audit-field-label{font-size:13.5px;font-weight:600;color:var(--ink)}
+    .goal-group{display:flex;gap:8px;flex-wrap:wrap}
+    .goal-group.invalid .goal-pill span{border-color:#DC2626}
+    .goal-pill{position:relative;display:inline-block}
+    .goal-pill input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+    .goal-pill span{
+      display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+      padding:9px 20px;border:1.5px solid var(--line);border-radius:999px;
+      font-weight:600;font-size:14.5px;color:var(--muted);cursor:pointer;background:var(--bg);
+      transition:background .18s,border-color .18s,color .18s;
+    }
+    .goal-pill span:hover{border-color:var(--teal);color:var(--teal)}
+    .goal-pill input:checked + span{background:var(--deep);color:var(--deep-ink);border-color:var(--deep)}
+    .goal-pill input:focus-visible + span{outline:3px solid var(--amber);outline-offset:2px}
+    .audit-error{
+      margin:0;padding:12px 14px;border-radius:12px;font-size:14.5px;font-weight:600;line-height:1.5;
+      background:color-mix(in srgb, #DC2626 9%, var(--surface));
+      border:1px solid color-mix(in srgb, #DC2626 45%, transparent);
+      color:color-mix(in srgb, #DC2626 82%, var(--ink));
+    }
+    .audit-error[hidden]{display:none}
+    .audit-send{display:grid;gap:10px;margin-top:4px}
+    .audit-send .btn{width:100%}
+    .audit-send svg{width:19px;height:19px;flex:none}
+    .audit-note{font-size:13px;color:var(--faint);margin:0;text-align:center;line-height:1.55}
+    @media (max-width:680px){
+      .modal-backdrop{padding:14px 10px}
+      .audit-modal{padding:26px 20px 24px;border-radius:20px}
+      .audit-row{grid-template-columns:1fr}
+    }
+
     /* ---------- Responsive ---------- */
     /* Tablet landscape / small laptop: the 5 process steps get room to breathe */
     @media (max-width: 1100px){
@@ -906,7 +975,7 @@
       header{top:8px;margin-top:8px;padding:0 12px}
       header .wrap{border-radius:22px;padding:0 8px 0 16px}
       .nav{min-height:56px;gap:12px}
-      .theme-toggle{margin-left:auto;padding:0 11px}
+      .theme-toggle{margin-left:auto;padding:0 11px;min-width:44px;justify-content:center}
       .theme-toggle .label-light,.theme-toggle .label-dark,[data-theme="dark"] .theme-toggle .label-light,[data-theme="dark"] .theme-toggle .label-dark{display:none}
       .scheme-btn{padding:0 11px 0 11px}
       .scheme-btn .scheme-btn-text{display:none}
@@ -1020,7 +1089,6 @@
               <a href="https://www.instagram.com/ameer_usman01/" target="_blank" rel="noopener" aria-label="Instagram — Ameer Usman" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
               <a href="https://x.com/rana_usman77956" target="_blank" rel="noopener" aria-label="X — Ameer Usman" title="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 4h2.7l-6 6.8L21.5 20h-5.5l-4.3-5.6L6.7 20H4l6.4-7.3L3.7 4h5.7l3.9 5.1L17.8 4zm-1 14.4h1.5L8.6 5.5H7L16.8 18.4z"/></svg></a>
               <a href="https://www.linkedin.com/in/rana-muhammad-ameer-usman-792660260" target="_blank" rel="noopener" aria-label="LinkedIn — Ameer Usman" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.6H4V20h2.9V8.6zM5.4 7.2a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4zM9.6 20h2.9v-5.7c0-1.5.7-2.4 1.9-2.4 1.1 0 1.7.8 1.7 2.4V20h2.9v-6.1c0-3-1.6-4.4-3.8-4.4-1.8 0-2.6 1-3 1.7V8.6H9.6V20z"/></svg></a>
-              <a href="#" aria-label="YouTube — Ameer Usman (link to be added)" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12 10 15.2z"/></svg></a>
               <a href="https://www.tiktok.com/@shani_rana0" target="_blank" rel="noopener" aria-label="TikTok — Ameer Usman" title="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 4c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.2c0 3.4-2.4 5.7-5.6 5.7A5.4 5.4 0 0 1 5.5 16c0-3.1 2.5-5.5 5.7-5.3v3.1c-1.4-.3-2.6.7-2.6 2.1 0 1.3 1 2.3 2.3 2.3 1.5 0 2.6-1.1 2.6-2.9V4h3.1z"/></svg></a>
             </div>
           </div>
@@ -1112,7 +1180,7 @@
             <h2>Start with a free audit</h2>
             <p>Send me your site and I'll show you exactly where it stands — what's broken, what's missing, and what I'd fix first. No obligation.</p>
           </div>
-          <a class="btn btn-amber" href="#/contact">Get My Free Audit</a>
+          <a class="btn btn-amber" href="#/contact" data-audit-open>Get My Free Audit</a>
         </div>
       </div>
     </section>
@@ -1276,7 +1344,7 @@
               <li>Top issues list — what to fix first</li>
               <li>No payment needed</li>
             </ul>
-            <a class="btn btn-ghost" href="#/contact">Get My Free Audit</a>
+            <a class="btn btn-ghost" href="#/contact" data-audit-open>Get My Free Audit</a>
           </article>
           <article class="pkg reveal">
             <span class="tag">Bigger / Custom Projects</span>
@@ -1639,7 +1707,7 @@
             <h2>Your site could be the next case study.</h2>
             <p>It starts the same way all of this work does — with an honest look at where things stand.</p>
           </div>
-          <a class="btn btn-amber" href="#/contact">Get My Free Audit</a>
+          <a class="btn btn-amber" href="#/contact" data-audit-open>Get My Free Audit</a>
         </div>
       </div>
     </section>
@@ -1674,7 +1742,6 @@
               <a href="https://www.instagram.com/ameer_usman01/" target="_blank" rel="noopener" aria-label="Instagram — Ameer Usman" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
               <a href="https://x.com/rana_usman77956" target="_blank" rel="noopener" aria-label="X — Ameer Usman" title="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 4h2.7l-6 6.8L21.5 20h-5.5l-4.3-5.6L6.7 20H4l6.4-7.3L3.7 4h5.7l3.9 5.1L17.8 4zm-1 14.4h1.5L8.6 5.5H7L16.8 18.4z"/></svg></a>
               <a href="https://www.linkedin.com/in/rana-muhammad-ameer-usman-792660260" target="_blank" rel="noopener" aria-label="LinkedIn — Ameer Usman" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.6H4V20h2.9V8.6zM5.4 7.2a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4zM9.6 20h2.9v-5.7c0-1.5.7-2.4 1.9-2.4 1.1 0 1.7.8 1.7 2.4V20h2.9v-6.1c0-3-1.6-4.4-3.8-4.4-1.8 0-2.6 1-3 1.7V8.6H9.6V20z"/></svg></a>
-              <a href="#" aria-label="YouTube — Ameer Usman (link to be added)" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12 10 15.2z"/></svg></a>
               <a href="https://www.tiktok.com/@shani_rana0" target="_blank" rel="noopener" aria-label="TikTok — Ameer Usman" title="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 4c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.2c0 3.4-2.4 5.7-5.6 5.7A5.4 5.4 0 0 1 5.5 16c0-3.1 2.5-5.5 5.7-5.3v3.1c-1.4-.3-2.6.7-2.6 2.1 0 1.3 1 2.3 2.3 2.3 1.5 0 2.6-1.1 2.6-2.9V4h3.1z"/></svg></a>
             </div>
           </div>
@@ -2244,7 +2311,7 @@
         </article>
         <div class="page-cta reveal">
           <div><h2>Want these tactics on your site?</h2><p>Every post here comes from work I do daily. Start with a free audit and I&rsquo;ll show you which of these your site needs first.</p></div>
-          <a class="btn btn-amber" href="#/contact">Get My Free Audit</a>
+          <a class="btn btn-amber" href="#/contact" data-audit-open>Get My Free Audit</a>
         </div>
       </div>
     </section>
@@ -2377,7 +2444,6 @@
         <a href="https://www.instagram.com/ameer_usman01/" target="_blank" rel="noopener" aria-label="Instagram — Ameer Usman" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
         <a href="https://x.com/rana_usman77956" target="_blank" rel="noopener" aria-label="X — Ameer Usman" title="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 4h2.7l-6 6.8L21.5 20h-5.5l-4.3-5.6L6.7 20H4l6.4-7.3L3.7 4h5.7l3.9 5.1L17.8 4zm-1 14.4h1.5L8.6 5.5H7L16.8 18.4z"/></svg></a>
         <a href="https://www.linkedin.com/in/rana-muhammad-ameer-usman-792660260" target="_blank" rel="noopener" aria-label="LinkedIn — Ameer Usman" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 8.6H4V20h2.9V8.6zM5.4 7.2a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4zM9.6 20h2.9v-5.7c0-1.5.7-2.4 1.9-2.4 1.1 0 1.7.8 1.7 2.4V20h2.9v-6.1c0-3-1.6-4.4-3.8-4.4-1.8 0-2.6 1-3 1.7V8.6H9.6V20z"/></svg></a>
-        <a href="#" aria-label="YouTube — Ameer Usman (link to be added)" title="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12 10 15.2z"/></svg></a>
         <a href="https://www.tiktok.com/@shani_rana0" target="_blank" rel="noopener" aria-label="TikTok — Ameer Usman" title="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 4c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.2c0 3.4-2.4 5.7-5.6 5.7A5.4 5.4 0 0 1 5.5 16c0-3.1 2.5-5.5 5.7-5.3v3.1c-1.4-.3-2.6.7-2.6 2.1 0 1.3 1 2.3 2.3 2.3 1.5 0 2.6-1.1 2.6-2.9V4h3.1z"/></svg></a>
       </div>
     </div>
@@ -2386,6 +2452,61 @@
       <span><a href="#/home">Home</a> &nbsp;·&nbsp; <a href="#/services">Services</a> &nbsp;·&nbsp; <a href="#/work">Case Studies</a> &nbsp;·&nbsp; <a href="#/about">About</a> &nbsp;·&nbsp; <a href="#/blog">Blog</a> &nbsp;·&nbsp; <a href="#/contact">Contact</a></span>
     </div>
   </footer>
+
+  <!-- ================= Free Audit popup ================= -->
+  <div class="modal-backdrop" id="auditModal" hidden>
+    <div class="audit-modal" role="dialog" aria-modal="true" aria-labelledby="auditModalTitle">
+      <div class="audit-modal-head">
+        <h2 id="auditModalTitle">Get your free SEO audit</h2>
+        <button class="audit-close" id="auditClose" type="button" aria-label="Close free audit form">&#10005;</button>
+      </div>
+      <p class="audit-intro">Fill this in and send it to me on WhatsApp or by email. I audit every site myself and reply with what is broken, what is missing, and what I would fix first &mdash; free, with no obligation.</p>
+      <form class="audit-form" id="auditPopupForm" novalidate>
+        <div class="audit-row">
+          <label>Your Name
+            <input type="text" id="aName" autocomplete="name" placeholder="e.g. Ali Khan" />
+          </label>
+          <label>Email
+            <input type="email" id="aEmail" autocomplete="email" placeholder="you@example.com" />
+          </label>
+        </div>
+        <div class="audit-row">
+          <label>WhatsApp Number
+            <input type="tel" id="aWhatsApp" autocomplete="tel" placeholder="+92 300 1234567" />
+          </label>
+          <label>Website URL
+            <input type="url" id="aSite" autocomplete="url" placeholder="https://yourwebsite.com" />
+          </label>
+        </div>
+        <label>Business / Niche
+          <input type="text" id="aNiche" placeholder="e.g. Online clothing store, dental clinic, news blog" />
+        </label>
+        <div class="audit-field">
+          <span class="audit-field-label" id="aGoalLabel">Main Goal</span>
+          <div class="goal-group" id="aGoalGroup" role="radiogroup" aria-labelledby="aGoalLabel">
+            <label class="goal-pill"><input type="radio" name="aGoal" value="Traffic" /><span>Traffic</span></label>
+            <label class="goal-pill"><input type="radio" name="aGoal" value="Leads" /><span>Leads</span></label>
+            <label class="goal-pill"><input type="radio" name="aGoal" value="Sales" /><span>Sales</span></label>
+          </div>
+        </div>
+        <label><span>Target Keywords <span class="opt">(optional)</span></span>
+          <input type="text" id="aKeywords" placeholder="e.g. best shoes in Lahore, seo services" />
+        </label>
+        <label>Your Current Problem
+          <textarea id="aProblem" placeholder="e.g. My pages are not indexing, traffic dropped last month&hellip;"></textarea>
+        </label>
+        <label><span>Anything Else <span class="opt">(optional)</span></span>
+          <textarea id="aExtra" placeholder="Anything else I should know about your site or business?" style="min-height:64px"></textarea>
+        </label>
+        <p class="audit-error" id="auditError" role="alert" hidden></p>
+        <div class="audit-send">
+          <button class="btn btn-whatsapp" type="button" id="auditWa"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 2C6.56 2 2.1 6.45 2.1 11.93c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.48 0 9.93-4.45 9.93-9.93 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.03h-.01a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.12.82.83-3.04-.2-.31a8.08 8.08 0 0 1-1.24-4.28c0-4.47 3.64-8.1 8.12-8.1 2.16 0 4.2.84 5.73 2.37a8.05 8.05 0 0 1 2.37 5.73c0 4.47-3.65 8.1-8.15 8.1z"/></svg> Send on WhatsApp</button>
+          <button class="btn btn-primary" type="button" id="auditMail">Send by Email</button>
+        </div>
+        <p class="audit-note">Your details open in your own WhatsApp or email app, already filled in &mdash; nothing is stored on this page.</p>
+      </form>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -2829,6 +2950,134 @@
             qbBuilder.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
           });
         }
+      }
+
+      /* ---------- Free Audit popup ----------
+         Every "Get My Free Audit" button opens this popup instead of
+         sending the visitor to the Contact page. The details are handed
+         to WhatsApp or the visitor's email app, prefilled — nothing is
+         stored and nothing is sent until the visitor confirms there. */
+      var auditModal = document.getElementById("auditModal");
+      if (auditModal) {
+        var auditForm = document.getElementById("auditPopupForm");
+        var auditError = document.getElementById("auditError");
+        var auditLastFocus = null;
+
+        function openAudit() {
+          auditLastFocus = document.activeElement;
+          auditModal.hidden = false;
+          document.body.classList.add("modal-open");
+          var first = document.getElementById("aName");
+          if (first) first.focus();
+        }
+        function closeAudit() {
+          auditModal.hidden = true;
+          document.body.classList.remove("modal-open");
+          if (auditLastFocus && auditLastFocus.focus) auditLastFocus.focus();
+        }
+        document.querySelectorAll("[data-audit-open]").forEach(function (b) {
+          b.addEventListener("click", function (e) {
+            /* Stop the click before the hash router sees it: the popup
+               opens here, the visitor stays on the current page. */
+            e.preventDefault();
+            e.stopPropagation();
+            openAudit();
+          });
+        });
+        document.getElementById("auditClose").addEventListener("click", closeAudit);
+        auditModal.addEventListener("click", function (e) {
+          if (e.target === auditModal) closeAudit();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && !auditModal.hidden) closeAudit();
+        });
+
+        function auditVal(id) {
+          var el = document.getElementById(id);
+          return el ? el.value.trim() : "";
+        }
+        function auditRead() {
+          var goalEl = auditModal.querySelector('input[name="aGoal"]:checked');
+          var d = {
+            name: auditVal("aName"),
+            email: auditVal("aEmail"),
+            whatsapp: auditVal("aWhatsApp"),
+            site: auditVal("aSite"),
+            niche: auditVal("aNiche"),
+            goal: goalEl ? goalEl.value : "",
+            keywords: auditVal("aKeywords"),
+            problem: auditVal("aProblem"),
+            extra: auditVal("aExtra")
+          };
+          var missing = [];
+          function need(id, ok, label) {
+            var el = document.getElementById(id);
+            if (el) el.classList.toggle("invalid", !ok);
+            if (!ok) missing.push(label);
+          }
+          need("aName", !!d.name, "your name");
+          need("aEmail", /^\S+@\S+\.\S+$/.test(d.email), "a valid email");
+          need("aWhatsApp", !!d.whatsapp, "your WhatsApp number");
+          need("aSite", !!d.site, "your website URL");
+          need("aNiche", !!d.niche, "your business / niche");
+          need("aProblem", !!d.problem, "your current problem");
+          var goalGroup = document.getElementById("aGoalGroup");
+          if (goalGroup) goalGroup.classList.toggle("invalid", !d.goal);
+          if (!d.goal) missing.push("your main goal");
+          return { data: d, missing: missing };
+        }
+        auditForm.addEventListener("input", function (e) {
+          if (e.target && e.target.classList) e.target.classList.remove("invalid");
+        });
+        auditForm.addEventListener("change", function (e) {
+          if (e.target && e.target.name === "aGoal") {
+            var g = document.getElementById("aGoalGroup");
+            if (g) g.classList.remove("invalid");
+          }
+        });
+
+        function auditSend(kind) {
+          var r = auditRead();
+          if (r.missing.length) {
+            auditError.textContent = "Please add " + r.missing.join(", ") + " — then I have everything I need for your audit.";
+            auditError.hidden = false;
+            return;
+          }
+          auditError.hidden = true;
+          var d = r.data;
+          var lines = [
+            "Hi Ameer, I would like a free SEO audit.", "",
+            "Name: " + d.name,
+            "Email: " + d.email,
+            "WhatsApp: " + d.whatsapp,
+            "Website: " + d.site,
+            "Business / Niche: " + d.niche,
+            "Main Goal: " + d.goal
+          ];
+          if (d.keywords) lines.push("Target Keywords: " + d.keywords);
+          lines.push("My Current Problem: " + d.problem);
+          if (d.extra) lines.push("Anything Else: " + d.extra);
+          var msg = lines.join("\n");
+          var a = document.createElement("a");
+          if (kind === "wa") {
+            a.href = "https://wa.me/923027103437?text=" + encodeURIComponent(msg);
+            a.target = "_blank";
+            a.rel = "noopener";
+          } else {
+            a.href = "mailto:ameerusmanseo@gmail.com?subject=" +
+              encodeURIComponent("Free SEO Audit Request — " + d.site) +
+              "&body=" + encodeURIComponent(msg);
+          }
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        }
+        document.getElementById("auditWa").addEventListener("click", function () { auditSend("wa"); });
+        document.getElementById("auditMail").addEventListener("click", function () { auditSend("mail"); });
+        auditForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          auditSend("wa");
+        });
       }
 
       /* Scroll reveal */
