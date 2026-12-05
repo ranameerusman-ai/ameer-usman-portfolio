@@ -10,7 +10,7 @@
   Files: index.html + assets/ameer-usman.jpg + assets/au-logo-wide.png + assets/au-logo-wide-dark.png + assets/au-favicon.png — that's the whole site.
   ============================================================
 -->
-<html lang="en" data-theme="light" data-scheme="navy">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -46,13 +46,6 @@
   <script>
     document.documentElement.classList.add("js");
     document.documentElement.setAttribute("data-theme","light");
-    /* Restore the visitor's saved colour scheme before first paint */
-    try {
-      var savedScheme = window.localStorage.getItem("ameer-usman-scheme");
-      if (["navy","red","emerald","blue","purple"].indexOf(savedScheme) > -1) {
-        document.documentElement.setAttribute("data-scheme", savedScheme);
-      }
-    } catch (e) { /* storage unavailable in this viewer — default scheme applies */ }
   </script>
   <style>
     :root{
@@ -104,73 +97,6 @@
       --shadow-lg:0 32px 64px -16px rgba(0,0,0,.6);
     }
 
-    /* ---------- Colour schemes (visitor-switchable, see header) ----------
-       Navy & Gold is the base palette above. Each scheme below only
-       re-points the same variables, in light and in dark mode. */
-    :root[data-scheme="red"]{
-      --bg:#FFF8F7;--bg-soft:#FDECEC;
-      --teal:#7F1D1D;--teal-bright:#DC2626;
-      --deep:#7F1D1D;--deep-2:#5C1212;--primary-2:#A52A2A;
-      --amber:#DC2626;--amber-soft:#FBE3E3;
-      --on-deep-soft:#F9DEDE;--on-deep-faint:#EFAFAF;
-      --line:#F0D5D5;--line-soft:#F8E7E7;--chip:#FDECEC;
-    }
-    :root[data-theme="dark"][data-scheme="red"]{
-      --bg:#190808;--bg-soft:#260E0E;--surface:#301313;
-      --ink:#F8EDED;--muted:#E2C6C6;--faint:#B28E8E;
-      --teal:#F28B8B;--teal-bright:#F5A3A3;
-      --deep:#7F1D1D;--deep-ink:#FDF3F3;
-      --amber:#EE6B6B;--amber-soft:#3D1B1B;
-      --line:#5C2B2B;--line-soft:#472222;--chip:#3A1B1B;
-    }
-    :root[data-scheme="emerald"]{
-      --bg:#F5FAF7;--bg-soft:#E9F5EE;
-      --teal:#065F46;--teal-bright:#10B981;
-      --deep:#065F46;--deep-2:#043F2E;--primary-2:#0B7A5C;
-      --amber:#10B981;--amber-soft:#D7F2E5;
-      --on-deep-soft:#CDF0DF;--on-deep-faint:#9FDDBE;
-      --line:#CBE7D8;--line-soft:#E0F1E8;--chip:#E9F5EE;
-    }
-    :root[data-theme="dark"][data-scheme="emerald"]{
-      --bg:#06170F;--bg-soft:#0A271A;--surface:#0E2F20;
-      --ink:#EBF7F0;--muted:#BFE0CF;--faint:#87AF9B;
-      --teal:#34D399;--teal-bright:#6EE7B7;
-      --deep:#065F46;--deep-ink:#F0FAF4;
-      --amber:#34D399;--amber-soft:#103325;
-      --line:#1E4D38;--line-soft:#173D2C;--chip:#123626;
-    }
-    :root[data-scheme="blue"]{
-      --bg:#F5F8FE;--bg-soft:#E9F0FC;
-      --teal:#1E3A8A;--teal-bright:#3B82F6;
-      --deep:#1E3A8A;--deep-2:#152A66;--primary-2:#2B4FC4;
-      --amber:#3B82F6;--amber-soft:#DCE9FD;
-      --on-deep-soft:#D2E1FC;--on-deep-faint:#A9C4F8;
-      --line:#CBDCF6;--line-soft:#E0EAFB;--chip:#E9F0FC;
-    }
-    :root[data-theme="dark"][data-scheme="blue"]{
-      --bg:#081026;--bg-soft:#0E1B40;--surface:#14234E;
-      --ink:#EDF2FE;--muted:#C2D2F2;--faint:#8BA2D8;
-      --teal:#60A5FA;--teal-bright:#93C5FD;
-      --deep:#1E3A8A;--deep-ink:#F2F6FF;
-      --amber:#60A5FA;--amber-soft:#18294F;
-      --line:#2A4076;--line-soft:#21335E;--chip:#1A2A52;
-    }
-    :root[data-scheme="purple"]{
-      --bg:#F9F6FE;--bg-soft:#F0EAFB;
-      --teal:#4C1D95;--teal-bright:#8B5CF6;
-      --deep:#4C1D95;--deep-2:#37136E;--primary-2:#6D28D9;
-      --amber:#8B5CF6;--amber-soft:#EAE2FC;
-      --on-deep-soft:#E3D9FB;--on-deep-faint:#C3AEF6;
-      --line:#DACFF5;--line-soft:#E9E1FA;--chip:#F0EAFB;
-    }
-    :root[data-theme="dark"][data-scheme="purple"]{
-      --bg:#130826;--bg-soft:#1E0E40;--surface:#271550;
-      --ink:#F3EEFC;--muted:#D4C7F0;--faint:#A78FD0;
-      --teal:#A78BFA;--teal-bright:#C4B5FD;
-      --deep:#4C1D95;--deep-ink:#F7F3FF;
-      --amber:#A78BFA;--amber-soft:#2A1850;
-      --line:#422C73;--line-soft:#35225C;--chip:#2C1B52;
-    }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth;scroll-padding-top:92px}
     @media (prefers-reduced-motion: reduce){
@@ -273,45 +199,6 @@
     .theme-toggle .label-dark{display:none}
     [data-theme="dark"] .theme-toggle .label-dark{display:inline}
     [data-theme="dark"] .theme-toggle .label-light{display:none}
-
-    /* ---------- Colour scheme switcher ---------- */
-    .scheme-switch{position:relative;flex:none}
-    .scheme-btn{
-      display:inline-flex;align-items:center;gap:8px;background:var(--chip);border:1px solid var(--line);
-      border-radius:999px;height:44px;padding:0 14px 0 10px;cursor:pointer;color:var(--ink);
-      font-family:"Archivo",sans-serif;font-weight:700;font-size:13.5px;
-      transition:border-color .18s, color .18s;
-    }
-    .scheme-btn:hover{border-color:var(--teal);color:var(--teal)}
-    .scheme-cur{
-      width:20px;height:20px;border-radius:50%;flex:none;
-      background:linear-gradient(135deg, var(--deep) 0 50%, var(--amber) 50% 100%);
-      border:1px solid var(--line);
-    }
-    .scheme-menu{
-      position:absolute;top:calc(100% + 10px);right:0;width:242px;z-index:60;
-      background:var(--surface);border:1px solid var(--line);border-radius:18px;
-      box-shadow:var(--shadow);padding:10px;
-    }
-    .scheme-menu[hidden]{display:none}
-    .scheme-menu-title{
-      font-family:"Archivo",sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.13em;
-      text-transform:uppercase;color:var(--faint);margin:2px 10px 8px;
-    }
-    .scheme-opt{
-      display:flex;align-items:center;gap:11px;width:100%;text-align:left;
-      background:none;border:1px solid transparent;border-radius:12px;
-      padding:9px 10px;min-height:44px;cursor:pointer;color:var(--ink);
-      font-weight:600;font-size:14.5px;transition:background .15s, border-color .15s;
-    }
-    .scheme-opt:hover{background:var(--chip)}
-    .scheme-opt[aria-pressed="true"]{background:var(--bg-soft);border-color:var(--line)}
-    .scheme-opt .dot{
-      width:22px;height:22px;border-radius:50%;flex:none;
-      border:1px solid rgba(0,0,0,.14);
-    }
-    .scheme-opt .tick{margin-left:auto;color:var(--teal);font-weight:800;font-size:15px;opacity:0;flex:none}
-    .scheme-opt[aria-pressed="true"] .tick{opacity:1}
 
     /* ---------- Hero ---------- */
     .hero{padding:56px 0 0;position:relative}
@@ -982,9 +869,6 @@
       .nav{min-height:56px;gap:12px}
       .theme-toggle{margin-left:auto;padding:0 11px;min-width:44px;justify-content:center}
       .theme-toggle .label-light,.theme-toggle .label-dark,[data-theme="dark"] .theme-toggle .label-light,[data-theme="dark"] .theme-toggle .label-dark{display:none}
-      .scheme-btn{padding:0 11px 0 11px}
-      .scheme-btn .scheme-btn-text{display:none}
-      .scheme-menu{width:min(242px,calc(100vw - 24px))}
       .brand{margin-right:0}
       .brand-logo-wide{height:30px}
       .snapshot{grid-template-columns:1fr;gap:0}
@@ -1023,40 +907,6 @@
         <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         <span class="label-light">Dark</span><span class="label-dark">Light</span>
       </button>
-      <div class="scheme-switch">
-        <button class="scheme-btn" id="schemeBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="schemeMenu" title="Change colour scheme">
-          <span class="scheme-cur" aria-hidden="true"></span>
-          <span class="scheme-btn-text">Colour</span>
-        </button>
-        <div class="scheme-menu" id="schemeMenu" role="group" aria-label="Colour scheme" hidden>
-          <p class="scheme-menu-title">Colour scheme</p>
-          <button class="scheme-opt" type="button" data-scheme="navy" aria-pressed="true">
-            <span class="dot" style="background:linear-gradient(135deg,#12284B 0 50%,#C9A227 50% 100%)" aria-hidden="true"></span>
-            Navy &amp; Gold
-            <span class="tick" aria-hidden="true">✓</span>
-          </button>
-          <button class="scheme-opt" type="button" data-scheme="red" aria-pressed="false">
-            <span class="dot" style="background:linear-gradient(135deg,#7F1D1D 0 50%,#DC2626 50% 100%)" aria-hidden="true"></span>
-            Dark Red
-            <span class="tick" aria-hidden="true">✓</span>
-          </button>
-          <button class="scheme-opt" type="button" data-scheme="emerald" aria-pressed="false">
-            <span class="dot" style="background:linear-gradient(135deg,#065F46 0 50%,#10B981 50% 100%)" aria-hidden="true"></span>
-            Emerald Green
-            <span class="tick" aria-hidden="true">✓</span>
-          </button>
-          <button class="scheme-opt" type="button" data-scheme="blue" aria-pressed="false">
-            <span class="dot" style="background:linear-gradient(135deg,#1E3A8A 0 50%,#3B82F6 50% 100%)" aria-hidden="true"></span>
-            Royal Blue
-            <span class="tick" aria-hidden="true">✓</span>
-          </button>
-          <button class="scheme-opt" type="button" data-scheme="purple" aria-pressed="false">
-            <span class="dot" style="background:linear-gradient(135deg,#4C1D95 0 50%,#8B5CF6 50% 100%)" aria-hidden="true"></span>
-            Purple
-            <span class="tick" aria-hidden="true">✓</span>
-          </button>
-        </div>
-      </div>
       <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -2537,49 +2387,6 @@
         document.documentElement.setAttribute("data-theme", next);
         syncThemeToggle();
       });
-
-      /* Colour scheme switcher — applies instantly to every page and is
-         remembered on this device (the saved scheme is restored before
-         first paint by the script in <head>) */
-      var schemeBtn = document.getElementById("schemeBtn");
-      var schemeMenu = document.getElementById("schemeMenu");
-      var schemeOpts = schemeMenu.querySelectorAll("[data-scheme]");
-      function syncSchemeMenu() {
-        var current = document.documentElement.getAttribute("data-scheme") || "navy";
-        schemeOpts.forEach(function (b) {
-          b.setAttribute("aria-pressed", b.getAttribute("data-scheme") === current ? "true" : "false");
-        });
-      }
-      function closeSchemeMenu() {
-        schemeMenu.hidden = true;
-        schemeBtn.setAttribute("aria-expanded", "false");
-      }
-      schemeBtn.addEventListener("click", function () {
-        if (schemeMenu.hidden) {
-          syncSchemeMenu();
-          schemeMenu.hidden = false;
-          schemeBtn.setAttribute("aria-expanded", "true");
-        } else {
-          closeSchemeMenu();
-        }
-      });
-      schemeOpts.forEach(function (b) {
-        b.addEventListener("click", function () {
-          var name = b.getAttribute("data-scheme");
-          document.documentElement.setAttribute("data-scheme", name);
-          try { window.localStorage.setItem("ameer-usman-scheme", name); } catch (e) { /* storage unavailable — scheme still applies for this visit */ }
-          syncSchemeMenu();
-          closeSchemeMenu();
-          schemeBtn.focus();
-        });
-      });
-      document.addEventListener("click", function (e) {
-        if (!schemeMenu.hidden && e.target.closest && !e.target.closest(".scheme-switch")) closeSchemeMenu();
-      });
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && !schemeMenu.hidden) { closeSchemeMenu(); schemeBtn.focus(); }
-      });
-      syncSchemeMenu();
 
       /* Mobile menu */
       var menuBtn = document.getElementById("menuBtn");
