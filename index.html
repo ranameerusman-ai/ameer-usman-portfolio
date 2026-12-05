@@ -719,14 +719,30 @@
     /* ---------- Blog ---------- */
     .pc-cat{align-self:flex-start;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
     .pc-meta{font-size:13px;color:var(--faint);font-weight:600}
-    .toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;box-shadow:var(--shadow-sm);margin-bottom:26px}
-    .toc h2{font-size:20px;font-weight:800;margin-bottom:6px}
-    .toc>p{color:var(--muted);font-size:15.5px;margin:0 0 14px;line-height:1.6}
-    .toc-list{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px}
-    .toc-item{display:flex;gap:12px;align-items:baseline;width:100%;text-align:left;background:none;border:none;cursor:pointer;padding:10px;border-radius:10px;color:var(--ink);transition:background .18s,color .18s}
-    .toc-item:hover{background:var(--chip);color:var(--teal)}
-    .toc-item .tn{font-family:"Archivo",sans-serif;font-weight:800;font-size:13px;color:var(--teal);flex:none}
-    .toc-item .tt{font-weight:600;font-size:15.5px;line-height:1.4}
+    .blog-list-head{margin-bottom:22px}
+    .blog-list-head h2{font-size:clamp(22px,3vw,28px);font-weight:800;margin-bottom:8px}
+    .blog-list-head p{color:var(--muted);font-size:16px;line-height:1.65;margin:0;max-width:720px}
+    .blog-list{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:26px}
+    .blog-list[hidden],.blog-list-head[hidden]{display:none}
+    .post-card{display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 28px;box-shadow:var(--shadow-sm);text-decoration:none;color:var(--ink);transition:transform .18s var(--ease),border-color .18s,box-shadow .18s}
+    .post-card:hover{transform:translateY(-3px);border-color:var(--amber);box-shadow:var(--shadow)}
+    .post-card .pc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+    .post-card .pc-num{font-family:"Archivo",sans-serif;font-size:32px;font-weight:800;line-height:1;color:var(--amber);flex:none}
+    .post-card h3{font-size:20px;font-weight:800;line-height:1.3;margin:0}
+    .post-card p{color:var(--muted);font-size:15px;line-height:1.65;margin:0;flex:1}
+    .post-card .pc-read{font-weight:700;font-size:14.5px;color:var(--teal);display:inline-flex;align-items:center;gap:7px}
+    .post-card:hover .pc-read{text-decoration:underline}
+    .article-back{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--teal);text-decoration:none;margin-bottom:20px;min-height:44px}
+    .article-back:hover{text-decoration:underline}
+    .article-back[hidden]{display:none}
+    .article-pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:26px}
+    .article-pager[hidden]{display:none}
+    .pager-link{display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 22px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow-sm);transition:border-color .18s,transform .18s var(--ease)}
+    a.pager-link:hover{border-color:var(--amber);transform:translateY(-2px)}
+    .pager-link.next{text-align:right;align-items:flex-end}
+    .pager-dir{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+    .pager-title{font-weight:700;font-size:16px;line-height:1.4}
+    .pager-empty{visibility:hidden;box-shadow:none}
     .post-full{background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-sm);overflow:hidden;margin-bottom:26px}
     .post-head{padding:30px 36px 0;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
     .post-head h2{font-size:clamp(24px,3.4vw,32px);font-weight:800;line-height:1.2}
@@ -747,10 +763,10 @@
     .post-body .result-line{margin:22px 0 6px;font-size:15px}
     .post-faq{margin-top:28px}
     .post-faq .faq-list{max-width:none}
-    .post-top{display:inline-flex;margin-top:20px;font-weight:700;font-size:14.5px;color:var(--teal);background:none;border:none;cursor:pointer;padding:6px 0;min-height:44px;align-items:center}
+    .post-top{display:inline-flex;margin-top:20px;font-weight:700;font-size:14.5px;color:var(--teal);background:none;border:none;cursor:pointer;padding:6px 0;min-height:44px;align-items:center;text-decoration:none}
     .post-top:hover{text-decoration:underline}
     @media (max-width:960px){.profile-grid{grid-template-columns:1fr}.profile-photo{max-width:380px}}
-    @media (max-width:680px){.toc-list{grid-template-columns:1fr}.toc{padding:22px 20px}.post-head{padding:24px 22px 0}.post-full.featured .post-head{padding:24px 22px 20px}.post-body{padding:10px 22px 28px}}
+    @media (max-width:680px){.blog-list{grid-template-columns:1fr}.post-card{padding:22px 20px}.article-pager{grid-template-columns:1fr}.pager-link.next{text-align:left;align-items:flex-start}.pager-empty{display:none}.post-head{padding:24px 22px 0}.post-full.featured .post-head{padding:24px 22px 20px}.post-body{padding:10px 22px 28px}}
 
     /* ---------- Free Audit popup ---------- */
     body.modal-open{overflow:hidden}
@@ -1857,22 +1873,73 @@
     </div>
     <section aria-label="Blog articles">
       <div class="wrap">
-        <div class="toc reveal" id="blogContents">
+        <div class="blog-list-head reveal" id="blogListHead">
           <h2>What&rsquo;s in this series</h2>
           <p>Ten articles, one per part of the job. Pick a topic — or read them in order and you will have the full system I run on every site I work on.</p>
-          <div class="toc-list">
-            <button type="button" class="toc-item" data-scroll-to="post-indexing"><span class="tn">01</span><span class="tt">Publishing is only half the job: how I get every article indexed</span></button>
-            <button type="button" class="toc-item" data-scroll-to="post-onpage"><span class="tn">02</span><span class="tt">On-page SEO in practice: titles, headings and internal links</span></button>
-            <button type="button" class="toc-item" data-scroll-to="post-technical"><span class="tn">03</span><span class="tt">Technical SEO in practice: the audit behind every ranking</span></button>
-            <button type="button" class="toc-item" data-scroll-to="post-semantic"><span class="tn">04</span><span class="tt">Semantic SEO: cover the topic, not just the keyword</span></button>
-            <button type="button" class="toc-item" data-scroll-to="post-content"><span class="tn">05</span><span class="tt">Useful content only: how I research and write articles people finish</span></button>
-            <button type="button" class="toc-item" data-scroll-to="post-geo"><span class="tn">06</span><span class="tt">GEO in practice: getting cited by ChatGPT, Gemini and Perplexity</span></button>
-            <button type="button" class="toc-item" data-scroll-to="post-aeo"><span class="tn">07</span><span class="tt">AEO in practice: snippets, People Also Ask and voice answers</span></button>
-            <button type="button" class="toc-item" data-scroll-to="post-links"><span class="tn">08</span><span class="tt">Penalty-safe link building and authority: the rules I never break</span></button>
-            <button type="button" class="toc-item" data-scroll-to="post-local"><span class="tn">09</span><span class="tt">Local SEO in practice: being found by customers nearby</span></button>
-            <button type="button" class="toc-item" data-scroll-to="post-webdev"><span class="tn">10</span><span class="tt">Built to be found: web development with SEO from day one</span></button>
-          </div>
         </div>
+        <div class="blog-list" id="blogList">
+          <a class="post-card reveal" href="/blog/indexing">
+            <span class="pc-top"><span class="pc-num">01</span><span class="pc-cat">Content SEO &amp; Indexing</span></span>
+            <h3>Publishing is only half the job: how I get every article indexed</h3>
+            <p>A page Google has not indexed does not exist — it cannot rank, be found or bring in traffic. This is my same-day routine for every new page: a clean sitemap, internal links from trusted pages, a manual indexing request, and follow-up until Search Console confirms the page is in.</p>
+            <span class="pc-read">Read Article <span aria-hidden="true">&rarr;</span></span>
+          </a>
+          <a class="post-card reveal" href="/blog/onpage">
+            <span class="pc-top"><span class="pc-num">02</span><span class="pc-cat">On-Page SEO</span></span>
+            <h3>On-page SEO in practice: titles, headings and internal links</h3>
+            <p>On-page SEO is the one part of search you control completely — every title, heading, meta description and internal link is yours. How I do this work by hand, page by page, and the small mistakes that quietly cost rankings.</p>
+            <span class="pc-read">Read Article <span aria-hidden="true">&rarr;</span></span>
+          </a>
+          <a class="post-card reveal" href="/blog/technical">
+            <span class="pc-top"><span class="pc-num">03</span><span class="pc-cat">Technical SEO</span></span>
+            <h3>Technical SEO in practice: the audit behind every ranking</h3>
+            <p>A site can look beautiful and still be quietly telling Google to crawl the wrong pages and skip the important ones. The technical audit I run at the start of every engagement — and the fixes that come out of it.</p>
+            <span class="pc-read">Read Article <span aria-hidden="true">&rarr;</span></span>
+          </a>
+          <a class="post-card reveal" href="/blog/semantic">
+            <span class="pc-top"><span class="pc-num">04</span><span class="pc-cat">Semantic SEO</span></span>
+            <h3>Semantic SEO: cover the topic, not just the keyword</h3>
+            <p>Modern search understands topics and entities, not keyword repetition. How to cover a subject completely — its subtopics, questions and related concepts — so a page reads as the real answer, not a form filled in with one phrase.</p>
+            <span class="pc-read">Read Article <span aria-hidden="true">&rarr;</span></span>
+          </a>
+          <a class="post-card reveal" href="/blog/content">
+            <span class="pc-top"><span class="pc-num">05</span><span class="pc-cat">Content SEO</span></span>
+            <h3>Useful content only: how I research and write articles people finish</h3>
+            <p>Most content fails before the first sentence: it exists to fill a schedule or copy whatever already ranks. My rule is the opposite — useful content only. Research, structure and writing that people actually finish.</p>
+            <span class="pc-read">Read Article <span aria-hidden="true">&rarr;</span></span>
+          </a>
+          <a class="post-card reveal" href="/blog/geo">
+            <span class="pc-top"><span class="pc-num">06</span><span class="pc-cat">GEO</span></span>
+            <h3>GEO in practice: getting cited by ChatGPT, Gemini and Perplexity</h3>
+            <p>Search increasingly ends with one AI-written answer instead of ten blue links. How to get a site cited inside the answers from ChatGPT, Gemini, Perplexity and Google&rsquo;s AI Overviews.</p>
+            <span class="pc-read">Read Article <span aria-hidden="true">&rarr;</span></span>
+          </a>
+          <a class="post-card reveal" href="/blog/aeo">
+            <span class="pc-top"><span class="pc-num">07</span><span class="pc-cat">AEO</span></span>
+            <h3>AEO in practice: snippets, People Also Ask and voice answers</h3>
+            <p>For a growing share of searches, the winner is the short answer above the results — the featured snippet, People Also Ask and the reply a voice assistant reads aloud. Those spots are won on format; here is how I structure pages to take them.</p>
+            <span class="pc-read">Read Article <span aria-hidden="true">&rarr;</span></span>
+          </a>
+          <a class="post-card reveal" href="/blog/links">
+            <span class="pc-top"><span class="pc-num">08</span><span class="pc-cat">Link Building &amp; Authority</span></span>
+            <h3>Penalty-safe link building: the rules I never break</h3>
+            <p>Done well, link building turns a good site into an authoritative one. Done badly, it earns a penalty that wipes out years of rankings. The rules I never break: niche relevance, brand anchors and a natural pace.</p>
+            <span class="pc-read">Read Article <span aria-hidden="true">&rarr;</span></span>
+          </a>
+          <a class="post-card reveal" href="/blog/local">
+            <span class="pc-top"><span class="pc-num">09</span><span class="pc-cat">Local SEO</span></span>
+            <h3>Local SEO in practice: being found by customers nearby</h3>
+            <p>Local customers are nearby, phone in hand, ready to buy — and Google answers with a map and a short list of businesses. How to earn a place in that list, and why it is often the highest-value SEO there is.</p>
+            <span class="pc-read">Read Article <span aria-hidden="true">&rarr;</span></span>
+          </a>
+          <a class="post-card reveal" href="/blog/webdev">
+            <span class="pc-top"><span class="pc-num">10</span><span class="pc-cat">Web Development for SEO</span></span>
+            <h3>Built to be found: web development with SEO from day one</h3>
+            <p>Most websites are built first and &ldquo;SEO&rsquo;d&rdquo; later — and the later bill is always bigger. How I build fast, clean, mobile-first sites with structure, speed and search planned in from day one.</p>
+            <span class="pc-read">Read Article <span aria-hidden="true">&rarr;</span></span>
+          </a>
+        </div>
+        <a class="article-back" id="articleBack" href="/blog" hidden><span aria-hidden="true">&larr;</span> Back to all articles</a>
 
         <article class="post-full featured reveal" id="post-indexing">
           <div class="post-head">
@@ -1903,7 +1970,7 @@
                 <details class="faq"><summary>How often should I check index coverage?<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p>For a site that publishes regularly, I check the Page Indexing report as part of my regular routine — often enough that no important page sits excluded for weeks without me knowing why. Indexing problems are cheap to fix early and expensive to discover late.</p></div></details>
               </div>
             </div>
-            <button type="button" class="post-top" data-scroll-to="blogContents">&uarr; Back to the article list</button>
+            <a class="post-top" href="/blog">&uarr; Back to all articles</a>
           </div>
         </article>
         <article class="post-full reveal" id="post-onpage">
@@ -1935,7 +2002,7 @@
                 <details class="faq"><summary>How many internal links should a page have?<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p>There is no magic number. Link where it genuinely helps the reader reach the next relevant page — in a full article that often means a handful of well-chosen links, not twenty forced ones. Every link should pass a simple test: if a reader clicked this, would they be glad it was there?</p></div></details>
               </div>
             </div>
-            <button type="button" class="post-top" data-scroll-to="blogContents">&uarr; Back to the article list</button>
+            <a class="post-top" href="/blog">&uarr; Back to all articles</a>
           </div>
         </article>
 
@@ -1961,7 +2028,7 @@
                 <details class="faq"><summary>How often should a site be audited?<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p>A full audit at the start of any serious SEO work, then regular lighter checks — especially after redesigns, migrations, or big publishing pushes, which is when crawl errors and accidental noindex tags sneak in. Search Console coverage should be watched continuously, not once a year.</p></div></details>
               </div>
             </div>
-            <button type="button" class="post-top" data-scroll-to="blogContents">&uarr; Back to the article list</button>
+            <a class="post-top" href="/blog">&uarr; Back to all articles</a>
           </div>
         </article>
         <article class="post-full reveal" id="post-semantic">
@@ -1986,7 +2053,7 @@
                 <details class="faq"><summary>How do I find the related terms and entities for a topic?<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p>Start with the questions people ask around the topic (search suggestions and People Also Ask are a good window), then study what the strongest pages on the subject consistently cover. The terms and concepts that keep appearing are the topic&rsquo;s real vocabulary — build your outline from those, in your own structure and words.</p></div></details>
               </div>
             </div>
-            <button type="button" class="post-top" data-scroll-to="blogContents">&uarr; Back to the article list</button>
+            <a class="post-top" href="/blog">&uarr; Back to all articles</a>
           </div>
         </article>
 
@@ -2019,7 +2086,7 @@
                 <details class="faq"><summary>Why link out to other websites from my articles?<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p>Because facts need backing. Linking to the authoritative source behind a claim tells readers — and search engines — that the article is researched, not invented. A couple of well-chosen external links to genuinely trusted sources strengthen an article; they do not leak its value away.</p></div></details>
               </div>
             </div>
-            <button type="button" class="post-top" data-scroll-to="blogContents">&uarr; Back to the article list</button>
+            <a class="post-top" href="/blog">&uarr; Back to all articles</a>
           </div>
         </article>
         <article class="post-full reveal" id="post-geo">
@@ -2046,7 +2113,7 @@
                 <details class="faq"><summary>How do I know if AI tools are citing my site?<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p>Ask them. Take the real questions your customers ask, put them to ChatGPT, Gemini and Perplexity and Google&rsquo;s AI Overviews, and note which sources appear. Do it regularly and you have a citation map: where you are visible, where competitors are, and which questions to fix first.</p></div></details>
               </div>
             </div>
-            <button type="button" class="post-top" data-scroll-to="blogContents">&uarr; Back to the article list</button>
+            <a class="post-top" href="/blog">&uarr; Back to all articles</a>
           </div>
         </article>
         <article class="post-full reveal" id="post-aeo">
@@ -2071,7 +2138,7 @@
                 <details class="faq"><summary>How long should a snippet-style answer be?<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p>Short enough to be lifted whole — usually a few lines that completely answer the question and nothing more. If the answer needs ten lines, split it: the short answer first for the snippet, then the detail below it for the reader. Both audiences get served, in the order they need.</p></div></details>
               </div>
             </div>
-            <button type="button" class="post-top" data-scroll-to="blogContents">&uarr; Back to the article list</button>
+            <a class="post-top" href="/blog">&uarr; Back to all articles</a>
           </div>
         </article>
         <article class="post-full reveal" id="post-links">
@@ -2103,7 +2170,7 @@
                 <details class="faq"><summary>Are directory and profile links still worth anything?<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p>Quality ones, yes — as part of a natural profile. A listing on a real, niche-relevant directory or a complete profile on a platform your industry uses is a legitimate presence signal. Hundreds of junk directory submissions are the opposite: a pattern. The test is always the same — would this listing make sense if search engines did not exist?</p></div></details>
               </div>
             </div>
-            <button type="button" class="post-top" data-scroll-to="blogContents">&uarr; Back to the article list</button>
+            <a class="post-top" href="/blog">&uarr; Back to all articles</a>
           </div>
         </article>
         <article class="post-full reveal" id="post-local">
@@ -2128,7 +2195,7 @@
                 <details class="faq"><summary>Why does my competitor rank above me on the map?<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p>Usually a combination: a more accurate category, a fuller profile, more and better reviews, closer distance to the searcher, or business details that are more consistent across the web. The good news is that most of those are fixable — an audit of your profile against the top listings shows exactly which gaps to close first.</p></div></details>
               </div>
             </div>
-            <button type="button" class="post-top" data-scroll-to="blogContents">&uarr; Back to the article list</button>
+            <a class="post-top" href="/blog">&uarr; Back to all articles</a>
           </div>
         </article>
 
@@ -2160,9 +2227,10 @@
                 <details class="faq"><summary>My site already exists. Rebuild it or fix it?<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p>Fix it, in most cases. A proper technical audit usually finds that the structure is workable and the problems are specific — speed, sitemap, duplicates, on-page gaps. A rebuild is justified when the platform itself is the problem: painfully slow, impossible to structure well, or stuck on a system nobody can maintain. Decide from the audit, not from fashion.</p></div></details>
               </div>
             </div>
-            <button type="button" class="post-top" data-scroll-to="blogContents">&uarr; Back to the article list</button>
+            <a class="post-top" href="/blog">&uarr; Back to all articles</a>
           </div>
         </article>
+        <nav class="article-pager" id="articlePager" aria-label="Previous and next articles" hidden></nav>
         <div class="page-cta reveal">
           <div><h2>Want these tactics on your site?</h2><p>Every post here comes from work I do daily. Start with a free audit and I&rsquo;ll show you which of these your site needs first.</p></div>
           <a class="btn btn-amber" href="/contact" data-audit-open>Get My Free Audit</a>
@@ -2458,6 +2526,57 @@
         var el = document.getElementById("post-" + slug);
         return el ? el.id : null;
       }
+      /* The Blog page has two views. /blog shows the numbered article
+         list and hides every article; /blog/<slug> hides the list and
+         the other nine articles, shows only that article with a back
+         link, and fills the Previous / Next pager from the series
+         order. blogArticle remembers the open article for viewers
+         where the address bar cannot change. */
+      var blogOrder = ["post-indexing", "post-onpage", "post-technical", "post-semantic", "post-content", "post-geo", "post-aeo", "post-links", "post-local", "post-webdev"];
+      var blogArticle = null;
+      function blogTitle(id) {
+        var el = document.getElementById(id);
+        var h = el ? el.querySelector(".post-head h2") : null;
+        return h ? h.textContent : "";
+      }
+      function blogNum(n) { return (n < 10 ? "0" : "") + n; }
+      function escHtml(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+      function renderBlog(articleId) {
+        var head = document.getElementById("blogListHead");
+        var list = document.getElementById("blogList");
+        var back = document.getElementById("articleBack");
+        var pager = document.getElementById("articlePager");
+        var current = articleId ? document.getElementById(articleId) : null;
+        if (current && blogOrder.indexOf(current.id) === -1) current = null;
+        blogArticle = current ? current.id : null;
+        if (head) head.hidden = !!current;
+        if (list) list.hidden = !!current;
+        document.querySelectorAll("#page-blog .post-full").forEach(function (a) {
+          a.hidden = current ? a !== current : true;
+        });
+        if (back) back.hidden = !current;
+        if (pager) {
+          pager.hidden = !current;
+          if (current) {
+            var i = blogOrder.indexOf(current.id);
+            var html = "";
+            if (i > 0) {
+              html += '<a class="pager-link prev" href="/blog/' + blogOrder[i - 1].slice(5) + '"><span class="pager-dir">&larr; Previous article · ' + blogNum(i) + '</span><span class="pager-title">' + escHtml(blogTitle(blogOrder[i - 1])) + '</span></a>';
+            } else {
+              html += '<span class="pager-link pager-empty" aria-hidden="true"></span>';
+            }
+            if (i < blogOrder.length - 1) {
+              html += '<a class="pager-link next" href="/blog/' + blogOrder[i + 1].slice(5) + '"><span class="pager-dir">Next article · ' + blogNum(i + 2) + ' &rarr;</span><span class="pager-title">' + escHtml(blogTitle(blogOrder[i + 1])) + '</span></a>';
+            } else {
+              html += '<span class="pager-link pager-empty" aria-hidden="true"></span>';
+            }
+            pager.innerHTML = html;
+            document.title = blogTitle(current.id) + " | Ameer Usman";
+          }
+        }
+      }
       /* Resolve a URL path to a route. Only the trailing segments are
          matched, so the router also works when the page is served under
          a preview prefix path instead of the domain root. Returns null
@@ -2509,7 +2628,7 @@
         try { path = window.location.pathname || ""; } catch (e) { path = ""; }
         var r = routeFromPath(path);
         if (r) return r;
-        if (routeState) return { page: routeState, anchor: null };
+        if (routeState) return { page: routeState, anchor: routeState === "blog" ? blogArticle : null };
         return { page: "home", anchor: null };
       }
       /* History API writes, each guarded: in a viewer where pushState is
@@ -2559,6 +2678,16 @@
           if (on) { a.setAttribute("aria-current", "page"); } else { a.removeAttribute("aria-current"); }
         });
         if (pageTitles[r.page]) document.title = pageTitles[r.page];
+        if (r.page === "blog") {
+          /* List view or single-article view; an article opens at the
+             top of the page, never scrolled mid-page like the old
+             one-page blog. */
+          renderBlog(r.anchor);
+          window.scrollTo(0, 0);
+          revealVisible(shown);
+          if (window.__revealFailsafe) { window.__revealFailsafe(shown); }
+          return;
+        }
         if (r.anchor) {
           var el = document.getElementById(r.anchor);
           if (el) { el.scrollIntoView(); revealVisible(shown); if (window.__revealFailsafe) { window.__revealFailsafe(shown); } return; }
@@ -2642,21 +2771,10 @@
         });
       });
 
-      /* Blog contents — scroll to an article and put its clean URL
-         (/blog/<slug>) in the address bar; "Back to the article list"
-         returns to plain /blog. */
-      document.querySelectorAll("[data-scroll-to]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var id = btn.getAttribute("data-scroll-to");
-          var el = document.getElementById(id);
-          if (!el) return;
-          var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-          el.classList.add("in");
-          if (id.indexOf("post-") === 0) { pushPath("/blog/" + id.slice(5)); }
-          else if (id === "blogContents") { pushPath("/blog"); }
-        });
-      });
+      /* Blog cards, the back-to-blog links and the Previous / Next
+         pager are plain links to /blog and /blog/<slug>; the router
+         above turns them into the list view and the single-article
+         view, so no blog-specific click handling is needed here. */
 
       /* Copy email */
       var copyBtn = document.getElementById("copyEmail");
