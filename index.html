@@ -771,15 +771,24 @@
     /* ---------- Legal pages (Privacy Policy / Terms) ---------- */
     .legal{max-width:800px}
     .legal .updated{color:var(--faint);font-size:14.5px;font-weight:600;margin:0 0 34px}
-    .legal h2{font-size:22px;font-weight:800;margin:36px 0 10px}
-    .legal h2:first-of-type{margin-top:0}
-    .legal p{color:var(--muted);font-size:16px;line-height:1.7;margin:0 0 14px}
+    .legal .intro{font-size:17px;color:var(--muted);line-height:1.75;margin:0 0 16px}
+    .legal .intro strong{color:var(--ink)}
+    .legal h2{font-size:23px;font-weight:800;margin:40px 0 12px;line-height:1.25}
+    .legal h2:first-of-type{margin-top:34px}
+    .legal h3{font-size:18.5px;font-weight:700;margin:26px 0 9px;line-height:1.35;color:var(--ink)}
+    .legal p{color:var(--muted);font-size:16px;line-height:1.75;margin:0 0 14px}
     .legal p strong,.legal li strong{color:var(--ink)}
     .legal ul{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:9px}
-    .legal li{font-size:15.5px;color:var(--muted);padding-left:26px;position:relative;line-height:1.6}
+    .legal ol{margin:0 0 16px;padding-left:22px;display:grid;gap:9px}
+    .legal ol li{padding-left:6px}
+    .legal ol li::before{display:none}
+    .legal li{font-size:15.5px;color:var(--muted);padding-left:26px;position:relative;line-height:1.65}
     .legal li::before{content:"";position:absolute;left:2px;top:9px;width:8px;height:8px;border-radius:3px;background:var(--amber)}
     .legal a{font-weight:600}
     .legal .contact-line{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+    .legal .faq-list{margin-top:18px;max-width:none}
+    .legal .faq .a p{margin:0 0 10px}
+    .legal .faq .a p:last-child{margin-bottom:0}
 
     /* ---------- Free Audit popup ---------- */
     body.modal-open{overflow:hidden}
@@ -2385,43 +2394,137 @@
         <div class="legal">
           <p class="updated">Last updated: 7 December 2026</p>
 
-          <h2>Who runs this website</h2>
-          <p>This is the personal portfolio website of <strong>Ameer Usman</strong>, an SEO expert. When this policy says &ldquo;I&rdquo; or &ldquo;me&rdquo;, it means Ameer Usman. You can reach me any time at <a href="mailto:ameerusmanseo@gmail.com">ameerusmanseo@gmail.com</a> or on WhatsApp at <a href="https://wa.me/923027103437" target="_blank" rel="noopener">+92 302 7103437</a>.</p>
+          <p class="intro">Your privacy matters, and this page explains it in simple, clear words — not in difficult legal language. If you are thinking about asking for a free SEO audit, sending a message, or hiring me for SEO work, you should know exactly what information you are sharing, why I ask for it, who can see it, and how you can get it deleted.</p>
+          <p class="intro">The short version is this: <strong>this website does not ask you to create an account, it does not sell your information, and it does not share your audit details for marketing.</strong> The only personal information I receive is the information you choose to send me yourself — for example, through the Free Audit popup, the contact form, email, or WhatsApp — so that I can reply to you, understand your website, and prepare your audit or the service you asked about.</p>
+          <p>Please read the sections below carefully. They explain each point in detail, in the order most visitors ask about it. If anything is still unclear after reading, you can contact me directly using the details at the end of this page.</p>
 
-          <h2>What information I collect</h2>
-          <p>This website has no sign-up, no login and no account creation. The only personal information I receive is what you choose to type into the <strong>Free Audit popup</strong> or the <strong>contact form</strong>:</p>
+          <h2>1. Who runs this website</h2>
+          <p>This is the personal portfolio website of <strong>Ameer Usman</strong>, an SEO expert. There is no large company or agency behind this page that you have never heard of. When this policy says &ldquo;I&rdquo;, &ldquo;me&rdquo;, or &ldquo;my&rdquo;, it means Ameer Usman personally.</p>
+          <p>That matters for your privacy, because it tells you who receives your message. When you send an audit request or a contact message from this site, it comes to me — not to a sales team, not to a call centre, and not to an agency that passes leads around. You work directly with me, and the details you share are handled on that same direct basis.</p>
+          <p>You can reach me any time at <a href="mailto:ameerusmanseo@gmail.com">ameerusmanseo@gmail.com</a> or on WhatsApp at <a href="https://wa.me/923027103437" target="_blank" rel="noopener">+92 302 7103437</a>. Please use these same contact details for any privacy question or deletion request.</p>
+
+          <h2>2. What information I collect</h2>
+          <p>This website has <strong>no sign-up, no login, and no account creation</strong>. You can read every page — Home, Services, Case Studies, About, Blog, and Contact — without giving me your name, email address, or phone number. I only receive personal information when you decide to contact me.</p>
+          <p>Below is a clear breakdown of what you may share, where you share it, and why each item is asked for.</p>
+
+          <h3>2.1 Information from the Free Audit popup</h3>
+          <p>The Free Audit popup is the main form on this website. It asks for the details I need to look at your website properly and send the audit back to you:</p>
           <ul>
-            <li>Your name</li>
-            <li>Your email address</li>
-            <li>Your WhatsApp number</li>
-            <li>Your website URL</li>
-            <li>Your business or niche</li>
-            <li>Your main goal</li>
-            <li>Your target keywords</li>
-            <li>The problem you are facing right now</li>
-            <li>Any message you write</li>
+            <li><strong>Your name</strong> — so I know who I am speaking to and can address you properly in my reply.</li>
+            <li><strong>Your email address</strong> — so I can reply by email if you choose that way of sending.</li>
+            <li><strong>Your WhatsApp number</strong> — so I can reply on WhatsApp if you choose that way of sending.</li>
+            <li><strong>Your website URL</strong> — this is the website you want me to audit. Without it, there is nothing to check.</li>
+            <li><strong>Your business or niche</strong> — for example, an online store, a local service, or a news or blog website. This helps me judge your site against the right kind of competitors and search intent.</li>
+            <li><strong>Your main goal</strong> — for example, more traffic, more leads, or more sales. Your goal changes what I look at first in the audit.</li>
+            <li><strong>Your target keywords</strong> — the words and topics you want to be found for, if you already know them.</li>
+            <li><strong>The problem you are facing right now</strong> — for example, pages not indexing, traffic dropping, or low sales from search. This tells me where to start checking.</li>
+            <li><strong>Any extra message you write</strong> — anything else about your site or business that you think I should know before I begin.</li>
+          </ul>
+          <p>Please only share information that is relevant to your enquiry. You do not need to send passwords, payment card details, or private documents through the audit form, and you should not do so. If a paid project later needs website or Search Console access, that is discussed separately and directly with you before any work starts — it is not collected through this public form.</p>
+
+          <h3>2.2 Information from the contact form</h3>
+          <p>The contact form asks for a smaller set of details — your name, your website, and your message, along with the contact details needed to reply to you. It is meant for general questions, package enquiries, and starting a conversation about work. Whatever you type in the message box is your choice, so please keep it to the subject you are contacting me about.</p>
+
+          <h3>2.3 Information from the quote builder</h3>
+          <p>On the Services page you can build a custom quote by selecting services, articles, backlinks, keywords, and a duration. If you choose to send that quote to me, the selections you made are included in the message that opens in WhatsApp or your email app, together with any contact details you provide. If you only build a quote on the page and do not press send, that quote is not sent to me.</p>
+
+          <h3>2.4 Information you share by email or WhatsApp directly</h3>
+          <p>You may also contact me without using any form — by emailing <a href="mailto:ameerusmanseo@gmail.com">ameerusmanseo@gmail.com</a> or messaging me on WhatsApp at <a href="https://wa.me/923027103437" target="_blank" rel="noopener">+92 302 7103437</a>. In that case, I receive your email address or phone number and whatever you include in your message, just as with any normal email or WhatsApp conversation. This policy covers how I handle that information once it reaches me; WhatsApp and your email provider also have their own privacy policies for their own services.</p>
+
+          <h3>2.5 What I do not collect through this website</h3>
+          <ul>
+            <li>I do not ask you to create a username or password for this website.</li>
+            <li>I do not collect payment card details through the forms on this website. Payment for paid work is agreed with you before work begins, as explained in the <a href="/terms">Terms &amp; Conditions</a>.</li>
+            <li>I do not ask for private identity documents through the audit or contact forms.</li>
+            <li>I do not receive your information simply because you visited or read a page on this site.</li>
           </ul>
 
-          <h2>How your information reaches me</h2>
-          <p>Nothing you type is stored on this website. When you press the send button, the form simply opens <strong>WhatsApp</strong> or <strong>your own email app</strong> with your details filled in, and the message comes straight to me. If you close the popup or the app without sending, nothing is sent and nothing is kept.</p>
+          <h2>3. How your information reaches me</h2>
+          <p>This part is important, because it is different from many websites. <strong>Nothing you type into the Free Audit popup or the contact form is stored on this website.</strong> This site has no database for form submissions.</p>
+          <p>When you press the send button, the form simply opens <strong>WhatsApp</strong> or <strong>your own email app</strong> with your details already filled in as a message. You can read that message before it goes, change it, or close it. Only when you send it in WhatsApp or your email app does it actually reach me.</p>
+          <p>If you close the popup, close WhatsApp, or close your email app without sending, <strong>nothing is sent and nothing is kept by this website</strong>. That gives you a final chance to check exactly what you are sharing before it leaves your device.</p>
 
-          <h2>How I use your information</h2>
-          <p>I use what you send me for one purpose only: to reply to you and to prepare your free audit or provide the services you asked about. I do <strong>not</strong> sell your information, I do not rent it out, and I do not share it with anyone for marketing.</p>
+          <h2>4. How I use your information</h2>
+          <p>I use the information you send me only for the reason you sent it. In practice, that means the following:</p>
 
-          <h2>Your theme choice</h2>
-          <p>The site may remember your light or dark theme choice in your own browser, so the site looks the same when you come back. This stays on your device, is not sent to me, and you can clear it any time by clearing your browser data.</p>
+          <h3>4.1 To reply to you</h3>
+          <p>Your name, email address, and WhatsApp number are used to answer your message, continue our conversation, and send you the audit or the information you requested. If you asked a question about a package — Basic at $100/month, Standard at $200/month, or Premium at $300/month — I may use your details to reply about that package or about a custom quote.</p>
 
-          <h2>Links to other services</h2>
-          <p>This site links out to other services — my social media profiles, WhatsApp and email. Once you leave this site, those services have their own privacy policies, and this policy no longer applies to what you do there.</p>
+          <h3>4.2 To prepare your free audit</h3>
+          <p>Your website URL, niche, goal, target keywords, and the problem you described are used to check your website and prepare your free audit. For example, if you tell me your pages are not indexing, I will look at indexing and coverage first. If your goal is sales, I will pay closer attention to the pages that should bring buyers. The audit findings are prepared for you, based on the website you gave me.</p>
 
-          <h2>Asking for your information to be deleted</h2>
-          <p>Your messages live in my WhatsApp and email inbox. If you want me to delete them, just ask — send me an email or a WhatsApp message and I will delete your information and confirm when it is done.</p>
+          <h3>4.3 To provide a service you asked about or hired me for</h3>
+          <p>If our conversation moves from an audit to paid work, I use the information already shared — and any further information you choose to provide for that work — to plan, carry out, and report on the agreed service. I do not use a client&rsquo;s audit details to market to that client&rsquo;s competitors, and I do not turn an audit request into unrelated marketing messages.</p>
 
-          <h2>Changes to this policy</h2>
-          <p>If this policy changes, the updated version will be posted on this page with a new &ldquo;last updated&rdquo; date at the top.</p>
+          <h3>4.4 What your information is not used for</h3>
+          <ul>
+            <li>It is <strong>not</strong> sold to anyone.</li>
+            <li>It is <strong>not</strong> rented out as a contact list.</li>
+            <li>It is <strong>not</strong> shared with advertisers for their marketing.</li>
+            <li>It is <strong>not</strong> used to send you unrelated offers that you never asked about.</li>
+          </ul>
 
-          <h2>Questions</h2>
-          <p>Anything unclear? Ask me directly:</p>
+          <h2>5. Who can see your information</h2>
+          <p>Your audit details and messages are seen by <strong>me, Ameer Usman</strong>. This site is built around direct work — you deal with me directly, with no agency in between — and your private enquiry is handled on that same basis.</p>
+          <p>There are only a few normal, practical exceptions, and they are worth stating clearly:</p>
+          <ul>
+            <li><strong>WhatsApp and email services:</strong> if you send your message through WhatsApp or email, those services carry and deliver the message. Their handling of messages on their platforms is covered by their own privacy policies.</li>
+            <li><strong>Services you choose to open:</strong> if you click a social media link or another outside link, that service can see that you visited it, under its own policy.</li>
+            <li><strong>Access you give for paid work:</strong> if you hire me and choose to give access to your website or Google Search Console so I can do the agreed work, that access is used only for that work. Your audit details are not made public by me as a way to promote myself.</li>
+          </ul>
+          <p>Apart from the delivery services you yourself choose to use, I do not pass your name, contact details, website problems, target keywords, or audit findings to other businesses for marketing.</p>
+
+          <h2>6. Cookies and your theme choice</h2>
+          <h3>6.1 Does this website use cookies?</h3>
+          <p>This website does <strong>not</strong> use advertising cookies or tracking cookies of its own to follow you around the internet or to build an advertising profile about you. You do not need to accept a marketing cookie banner to read this site or to request an audit.</p>
+          <p>The site does have a light and dark mode toggle. The site may remember your light or dark theme choice in your own browser, so the site looks the same when you come back. That preference stays on your device, it is about appearance only, and it is not sent to me as personal information about you. You can clear it at any time by clearing your browser data, after which the site will simply use its default appearance again.</p>
+          <h3>6.2 Outside services can be different</h3>
+          <p>WhatsApp, email apps, social media platforms, and any other outside service you open from a link on this site may use their own cookies or similar technology under their own policies. I do not control those services, so please check their policies if you want details about them.</p>
+
+          <h2>7. Links to other websites and services</h2>
+          <p>This site links out to other services — my social media profiles, WhatsApp, and email, among others. Those links are there so you can contact me or see my profiles in the way that suits you best.</p>
+          <p>Once you leave this site, you are on another service&rsquo;s platform. That service has its own privacy policy and its own way of handling information, and this policy no longer applies to what you do there. If you are unsure, read the other service&rsquo;s policy before sharing sensitive information on it.</p>
+
+          <h2>8. How long I keep your information</h2>
+          <p>Your messages live where you sent them — in my WhatsApp conversation with you or in my email inbox. I keep them while they are needed to reply to you, to prepare or discuss your audit, or to carry out and keep a record of work you hired me for.</p>
+          <p>I do not keep your details in order to build a marketing database. And you do not have to wait for any fixed period to pass before asking for deletion: <strong>you can ask me to delete your information at any time</strong>, using the simple process in the next section.</p>
+
+          <h2>9. Your choices — seeing, correcting, and deleting your information</h2>
+          <p>Your information belongs to you. At any time, you may:</p>
+          <ul>
+            <li><strong>Ask what I hold:</strong> ask me what messages or audit details from you I still have, and I will tell you.</li>
+            <li><strong>Ask for a correction:</strong> if something you sent has changed — for example, a new website URL or a new contact number — tell me, and use the corrected detail from then on.</li>
+            <li><strong>Ask for deletion:</strong> ask me to delete your messages and audit details, following the steps below.</li>
+            <li><strong>Choose not to share:</strong> you are free to read this whole website without sending any personal information at all. An audit does need a website URL and a way to reply to you, but the decision to request one is always yours.</li>
+          </ul>
+
+          <h3>9.1 How to get your information deleted — step by step</h3>
+          <ol>
+            <li>Send me an email at <a href="mailto:ameerusmanseo@gmail.com">ameerusmanseo@gmail.com</a> or a WhatsApp message at <a href="https://wa.me/923027103437" target="_blank" rel="noopener">+92 302 7103437</a>.</li>
+            <li>Say clearly that you want your information deleted, and tell me the name, email address, or WhatsApp number you used, so I can find the right conversation.</li>
+            <li>I will delete your messages and audit details from my inbox and confirm to you when it is done.</li>
+          </ol>
+          <p>There is no form to fill in for deletion and no fee for asking. One short message is enough.</p>
+
+          <h2>10. Keeping your information with care</h2>
+          <p>I treat client enquiries as private business information. Your website&rsquo;s problems, your target keywords, and your audit findings are discussed between you and me — they are not posted publicly by me and they are not shared for marketing. Because messages arrive through WhatsApp and email, the safety of those messages also depends on those services and on keeping your own accounts and devices secure, so please use strong passwords and official apps for your own accounts.</p>
+          <p>If you are sending information for a larger project, share only what is needed for the stage we are at. Start with the audit — a website URL and your main problem are enough for that — and share further access or details only when we have agreed the work and you are comfortable doing so.</p>
+
+          <h2>11. Changes to this policy</h2>
+          <p>If this policy changes, the updated version will be posted on this page with a new &ldquo;last updated&rdquo; date at the top. The version on this page is always the current one, so please check here if you want to see the latest wording. Important parts of how your information is handled — such as the promise not to sell it — are core to how I work, not small print that changes quietly.</p>
+
+          <h2>12. Frequently asked questions about privacy</h2>
+          <p>These are the privacy questions clients ask most often, answered directly.</p>
+          <div class="faq-list">
+            <details class="faq"><summary>Do you sell my data?<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p><strong>No. I do not sell your data — not your name, not your email address, not your WhatsApp number, and not your audit details.</strong> I also do not rent your details out or share them with advertisers for marketing. The information you send is used to reply to you and to prepare your audit or the service you asked about. That is the whole purpose, and it does not change if you decide not to hire me afterwards.</p></div></details>
+            <details class="faq"><summary>How do I delete my data?<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p>Send one short message — an email to <a href="mailto:ameerusmanseo@gmail.com">ameerusmanseo@gmail.com</a> or a WhatsApp message to <a href="https://wa.me/923027103437" target="_blank" rel="noopener">+92 302 7103437</a> — saying you want your information deleted, and tell me the name, email, or number you used so I can find your conversation. I will delete your messages and audit details and confirm to you when it is done. There is no deletion form and no fee.</p></div></details>
+            <details class="faq"><summary>Do you use cookies?<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p>This website does not use advertising or tracking cookies of its own to follow you or build an advertising profile. The only preference connected with this site is appearance: the site may remember your light or dark theme choice in your own browser so it looks the same on your next visit. That stays on your device, is not sent to me, and can be cleared any time by clearing your browser data. Outside services you open — such as WhatsApp or social media — may use their own cookies under their own policies.</p></div></details>
+            <details class="faq"><summary>Who sees my audit details?<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p><strong>I do — Ameer Usman.</strong> Your audit request comes directly to me, not to an agency, sales team, or call centre. Your website URL, niche, goal, target keywords, and the problem you described are used to prepare your audit and reply to you. They are not sold, not shared for marketing, and not made public by me. The only services involved are the ones you choose to send through — WhatsApp or your email app — which deliver the message under their own policies.</p></div></details>
+            <details class="faq"><summary>Do I need to create an account or share a password to get an audit?<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p>No. This website has no sign-up, no login, and no account creation. For a free audit, I need your website URL, a way to reply to you, and a short note about your goal or problem. Please do not send passwords or payment card details through the audit form. If paid work later needs website or Search Console access, we discuss that separately, directly, before work starts.</p></div></details>
+          </div>
+
+          <h2>13. Questions about this policy</h2>
+          <p>If anything on this page is unclear, or if you want to ask what information I hold about you before you decide anything, just ask me directly. A privacy question will always get a straight answer.</p>
           <div class="contact-line">
             <a class="btn btn-primary btn-sm" href="mailto:ameerusmanseo@gmail.com">Email Me</a>
             <a class="btn btn-ghost btn-sm" href="https://wa.me/923027103437" target="_blank" rel="noopener">WhatsApp Me</a>
@@ -2445,11 +2548,21 @@
         <div class="legal">
           <p class="updated">Last updated: 7 December 2026</p>
 
-          <h2>Who you are dealing with</h2>
-          <p>This website and all services on it are offered by <strong>Ameer Usman</strong>, an SEO expert. By using this website or hiring me, you agree to the terms below.</p>
+          <p class="intro">These terms explain, in plain and honest words, how working with me works — what I offer, what things cost, when you pay, how you can cancel, and what results can and cannot be promised. They are written for a normal client to read and understand in a few minutes, not to hide anything in fine print.</p>
+          <p class="intro">The most important points are simple: <strong>the audit is free, the final price is confirmed with you before any work starts, monthly packages can be cancelled at any time with no lock-in, and no honest SEO can guarantee rankings.</strong> What I do promise is the work itself — done properly, with white-hat, penalty-safe methods that do not put your website at risk.</p>
+          <p>By using this website or hiring me for SEO work, you agree to the terms below. If any part is unclear, please ask me before we start — I would rather answer a question at the beginning than have a misunderstanding later. My contact details are at the end of this page.</p>
 
-          <h2>Services offered</h2>
-          <p>I offer the following services:</p>
+          <h2>1. Who you are dealing with</h2>
+          <p>This website and all services on it are offered by <strong>Ameer Usman</strong>, an SEO expert. You deal with me directly — there is no agency in between taking your brief and passing it to someone you have never spoken to. The person you message is the person who does the work.</p>
+          <p>When these terms say &ldquo;I&rdquo;, &ldquo;me&rdquo;, or &ldquo;my&rdquo;, they mean Ameer Usman. When they say &ldquo;you&rdquo; or &ldquo;the client&rdquo;, they mean the person or business using this website or hiring me.</p>
+
+          <h2>2. Using this website</h2>
+          <p>You may use this website to learn about my services, read the blog, request a free audit, build a custom quote, and contact me about work. The information on this site — service descriptions, package prices, articles, and case study summaries — is provided to help you decide whether my services fit your needs.</p>
+          <p>Prices and package details shown on this site are the current ones at the time you read them, but the price that applies to your project is always the one <strong>confirmed with you in writing before work starts</strong>. If anything on the site and anything agreed with you directly ever differ, what we agreed in writing for your project is what counts.</p>
+          <p>Please do not misuse this website — for example, by sending false enquiries, spam, or information about a website you have no right to ask about. An audit request should be for your own website, or for a website you are authorised to manage.</p>
+
+          <h2>3. Services offered</h2>
+          <p>I offer the following services. Not every client needs every service — the right mix depends on your website, your market, and your goal, and that is exactly what the free audit is for: finding out what you actually need before you pay for anything.</p>
           <ul>
             <li>SEO (search engine optimization)</li>
             <li>GEO — Generative Engine Optimization</li>
@@ -2465,46 +2578,122 @@
             <li>Social media marketing</li>
           </ul>
 
-          <h2>The free audit</h2>
-          <p>The free SEO audit is completely free and comes with <strong>no obligation</strong>. You can take the findings and use them however you like, whether or not you hire me afterwards.</p>
+          <h3>3.1 Core SEO work</h3>
+          <p>Core SEO covers the foundations that decide whether search engines can find, understand, and rank your pages: on-page SEO (titles, headings, and page content), technical SEO (crawl, indexing, site health, and speed issues), semantic SEO (covering a topic properly, not just repeating a keyword), and keyword and content work built around what people actually search for.</p>
 
-          <h2>Packages and prices</h2>
+          <h3>3.2 GEO and AEO — being found in AI answers</h3>
+          <p>GEO and AEO are about helping your content be understood, quoted, and cited by AI search and answer engines, not only listed by traditional search. This work is built on solid SEO — clear, accurate, well-structured content — never instead of it.</p>
+
+          <h3>3.3 Specialist and supporting services</h3>
+          <p>E-commerce SEO is for online stores, local SEO is for businesses that need customers from a specific area, and web development covers building or improving the website itself. Link building and authority building are done in a penalty-safe way — relevant, niche-related work with no paid links and no link farms, as explained in Section 9. Social media marketing supports the wider visibility of your business alongside search.</p>
+          <p>The exact services in your project, and what is included in each one, are agreed with you before work starts. If a service is not in our agreement, it is not assumed to be included.</p>
+
+          <h2>4. The free audit</h2>
+          <p>The free SEO audit is the starting point for most clients, and it is exactly what its name says: <strong>free</strong>.</p>
+
+          <h3>4.1 What the free audit covers</h3>
+          <p>Based on the website you give me, the free audit is a health check of your site. It looks at the main issues holding your site back and gives you a clear list of top issues — what to fix first, and why. It is a starting diagnosis, prepared from the details you share in the Free Audit popup: your website, your niche, your main goal, your target keywords if you have them, and the problem you are facing.</p>
+
+          <h3>4.2 No payment and no obligation</h3>
+          <p>The free audit needs <strong>no payment and no subscription</strong>, and it comes with <strong>no obligation</strong> to hire me. You can take the findings and use them however you like — fix things yourself, give them to your own developer, or hire me to do the work. That choice is entirely yours, and asking for an audit does not lock you into a package.</p>
+
+          <h3>4.3 What the free audit is not</h3>
+          <p>An audit is a check and a plan — it is not the same as a full month of done-for-you SEO work, and it is not a promise of any particular ranking. Doing the fixes, writing the content, and building authority over time are the paid services described below. The audit shows you where you stand; the packages are how the work gets done.</p>
+
+          <h2>5. Packages, prices, and custom quotes</h2>
+          <h3>5.1 Fixed monthly packages</h3>
+          <p>Monthly packages are offered as 6-month subscriptions, paid monthly, at these prices:</p>
           <ul>
             <li><strong>Basic</strong> — $100/month</li>
             <li><strong>Standard</strong> — $200/month</li>
             <li><strong>Premium</strong> — $300/month</li>
-            <li><strong>Custom Quote</strong> — priced with the quote builder on the Services page, based on the services you select</li>
+            <li><strong>Free</strong> — $0: the free SEO audit and website health check described above, with no payment needed</li>
           </ul>
-          <p>Whatever the package or quote, the <strong>final price is always confirmed with you before any work starts</strong>. There are no surprise charges.</p>
+          <p>Each package page on this site lists what that package includes. The 6-month structure exists because SEO is not instant — search engines need time to crawl, index, and re-judge pages, and content and authority work builds month by month. At the same time, as Section 7 explains, you are not locked in: you may cancel at any time.</p>
 
-          <h2>Cancel anytime — no lock-in</h2>
-          <p>Monthly packages can be cancelled at any time. There is no lock-in period and no cancellation fee. You only pay for the work while you choose to continue.</p>
+          <h3>5.2 Custom Quote</h3>
+          <p>If your project does not fit a fixed package, you can use the <strong>Custom Quote</strong> builder on the Services page. You pick exactly the services you want, set your own numbers for items such as articles, backlinks, and keywords, choose a duration, and see the price update live as you choose. Sending a custom quote is not an order and creates no obligation — it simply starts a conversation with clear numbers already on the table.</p>
 
-          <h2>Payment terms</h2>
-          <p>Payment method, amount and schedule are agreed between us <strong>before work begins</strong>, so everything is clear in writing from day one.</p>
+          <h3>5.3 The final price is agreed before work starts</h3>
+          <p>Whatever the package or quote, the <strong>final price is always confirmed with you before any work starts</strong>. There are no surprise charges added later for work we never agreed. If extra work is needed that was not in the original agreement, it is discussed and agreed with you first — I do not do extra chargeable work silently and bill you afterwards.</p>
 
-          <h2>An honest word about results</h2>
-          <p>SEO results — rankings, indexing and traffic — <strong>cannot be guaranteed</strong>, by me or by anyone. Search engines and AI platforms control their own results, and no honest SEO can promise a specific position. What I do guarantee is the work itself: everything is done with <strong>white-hat, penalty-safe methods</strong> — no paid links, no link farms, nothing that puts your website at risk.</p>
+          <h2>6. How work starts</h2>
+          <p>So there are no surprises, work normally starts in this order:</p>
+          <ol>
+            <li><strong>Conversation and audit:</strong> you contact me or request the free audit, and we discuss your website, your goal, and your main problem.</li>
+            <li><strong>Package or quote agreed:</strong> we agree which package or custom quote fits, what work is included, and the final monthly or project price — in writing.</li>
+            <li><strong>Payment agreed:</strong> the payment method, amount, and schedule are agreed, as described in Section 7.</li>
+            <li><strong>Access provided:</strong> you provide the access needed for the agreed work, as described in Section 10.</li>
+            <li><strong>Work begins:</strong> I start the agreed work and keep you informed in plain words.</li>
+          </ol>
+          <p>Work does not begin on a paid package until the price and payment have been agreed. That protects you — you always know the cost before you commit — and it protects the work, because the scope is clear from day one.</p>
 
-          <h2>What I need from you</h2>
-          <p>Good results need a little help from your side. As a client, you agree to:</p>
+          <h2>7. Payment terms — when and how you pay</h2>
+          <p><strong>Payment is agreed before work begins.</strong> The method, the amount, and the schedule are confirmed between us in writing before I start, so everything is clear from day one.</p>
+          <p>For monthly packages, you pay the agreed monthly price — $100/month for Basic, $200/month for Standard, or $300/month for Premium — for as long as you choose to continue, within the 6-month subscription structure described above. For a custom quote, you pay the amount and schedule we agreed for that quote.</p>
+          <p>Please do not send payment for a package we have not discussed, and do not share payment card details through the audit or contact forms. We first agree the work and the price, then agree how payment will be made.</p>
+
+          <h2>8. Cancel anytime — no lock-in</h2>
+          <p>Monthly packages can be <strong>cancelled at any time</strong>. There is <strong>no lock-in period and no cancellation fee</strong>. You only pay for the work while you choose to continue.</p>
+          <p>To cancel, simply tell me — by email at <a href="mailto:ameerusmanseo@gmail.com">ameerusmanseo@gmail.com</a> or on WhatsApp at <a href="https://wa.me/923027103437" target="_blank" rel="noopener">+92 302 7103437</a>. You do not need to give a long reason, fill in a cancellation form, or go through a retention call. If you cancel, work stops from the point we agree, and you keep the audits, content, and reports already delivered to you for your own business, as described in Section 11.</p>
+          <p>This cancel-anytime promise is deliberate. SEO should earn its place in your budget every month through clear work and honest reporting — not by trapping you in a contract you cannot leave.</p>
+
+          <h2>9. An honest word about results — no guaranteed rankings</h2>
+          <p>This is the most important section on this page, and I would rather state it plainly here than let any client discover it later.</p>
+
+          <h3>9.1 What cannot be guaranteed</h3>
+          <p>SEO results — <strong>rankings, indexing, and traffic — cannot be guaranteed</strong>, by me or by anyone. Search engines and AI platforms control their own results. They change their systems, they judge every competing website at the same time, and no SEO — honest or otherwise — controls their decisions. Any person who promises you a guaranteed number-one position is promising something that is not theirs to give.</p>
+          <p>For the same reason, I do not guarantee that a specific page will be indexed by a specific date, or that traffic will reach a specific number by a specific month. Indexing requests can be submitted and tracked, technical barriers can be removed, and content can be made genuinely worth ranking — but the final decision always belongs to the search engine.</p>
+
+          <h3>9.2 What I do guarantee — the work and the method</h3>
+          <p>What I do guarantee is <strong>the work itself and the way it is done</strong>:</p>
           <ul>
-            <li>Give accurate information about your business and website</li>
-            <li>Provide the access needed for the work (for example, website admin and Google Search Console)</li>
-            <li>Reply in reasonable time when a decision or approval is needed</li>
+            <li>Everything is done with <strong>white-hat, penalty-safe methods</strong> that follow search engine guidelines.</li>
+            <li><strong>No paid links, no link farms, and no spam techniques</strong> that put your website at risk of a penalty.</li>
+            <li>Link and authority work is kept relevant to your niche, with honest, brand-safe practices.</li>
+            <li>Content is written to be genuinely useful to the reader, in clear language — not copied, and not padded with filler just to reach a word count.</li>
+            <li>Reporting is in plain words, so you can see what was done and what it is for.</li>
           </ul>
+          <p>In short: I cannot control Google&rsquo;s decision, but I fully control the quality and safety of the work that goes into your site — and that part I stand behind completely.</p>
 
-          <h2>Content and reports</h2>
-          <p>The content, audits and reports I deliver to you are yours to use for your own business. Please do not resell them as your own product or service.</p>
+          <h2>10. What I need from you</h2>
+          <p>Good results need a little help from your side. SEO is not something that can be done well to a website I cannot access, for a business I know nothing about. As a client, you agree to:</p>
+          <ul>
+            <li><strong>Give accurate information</strong> about your business and website — your real goal, your real market, and any past SEO work or problems you know about.</li>
+            <li><strong>Provide the access needed for the work</strong> — for example, website admin access and Google Search Console — when that work has been agreed. Access is used only for the agreed work.</li>
+            <li><strong>Reply in reasonable time</strong> when a decision or approval is needed, so agreed work is not delayed waiting for an answer.</li>
+            <li><strong>Only ask for work on websites you own or are authorised to manage.</strong></li>
+          </ul>
+          <p>If access or approvals are delayed, timelines for the affected work move with them — I will tell you clearly if something is waiting on your side, rather than letting it sit silently.</p>
 
-          <h2>Liability</h2>
-          <p>If something goes wrong with a service, my total liability is limited to the fees you paid for that specific service.</p>
+          <h2>11. Content, audits, and reports</h2>
+          <p>The content, audits, and reports I deliver to you are <strong>yours to use for your own business</strong>. You may publish the content on your website, share the reports inside your own business, and act on the audit findings in any way you choose — including having someone else do the work, if that is your decision.</p>
+          <p>Please do not resell the content, audits, or reports as your own product or service, and do not present my work as work you produced to sell to others. If you want to share a result publicly, a simple credit is appreciated but your delivered work remains yours to use for your business as described above.</p>
 
-          <h2>Changes to these terms</h2>
-          <p>These terms may be updated from time to time. The current version will always be on this page, with the &ldquo;last updated&rdquo; date at the top.</p>
+          <h2>12. If you are not happy with the work</h2>
+          <p>If something is not right, I want to hear about it directly and early — not after weeks of quiet frustration. Send me an email or a WhatsApp message, tell me clearly what you expected and what you feel is missing or wrong, and I will look at it honestly with you.</p>
+          <p>Where the agreed work has not been done as agreed, I will put that right as part of our work together. Where the issue is about results rather than work — for example, rankings moving more slowly than you hoped — I will explain, in plain words, what has been done, what the data shows, and what the sensible next step is. SEO results cannot be guaranteed, as Section 9 explains, but you will never be left without an explanation.</p>
+          <p>And if, after that conversation, you simply decide the service is not for you, you keep the protection in Section 8: <strong>you can cancel at any time, with no lock-in and no cancellation fee</strong>. You do not need to stay in a service you are unhappy with.</p>
 
-          <h2>Questions about these terms</h2>
-          <p>If anything here is unclear, just ask me before we start:</p>
+          <h2>13. Liability</h2>
+          <p>I take reasonable care to do agreed work properly and safely, using the white-hat methods described in these terms. If something goes wrong with a service, my total liability for that service is limited to <strong>the fees you paid for that specific service</strong>. Nothing in these terms removes a right you have that cannot lawfully be removed.</p>
+          <p>Because search engines and AI platforms are outside my control, I am not liable for their decisions — for example, a ranking change, an indexing decision, or a traffic change caused by a search engine update or by changes made to your website outside the agreed work.</p>
+
+          <h2>14. Changes to these terms</h2>
+          <p>These terms may be updated from time to time — for example, if a package, price, or service changes. The current version will always be on this page, with the &ldquo;last updated&rdquo; date at the top. For work already agreed with you, the price and scope we confirmed in writing for your project remain as agreed unless we both agree a change.</p>
+
+          <h2>15. Frequently asked questions about these terms</h2>
+          <p>These are the questions clients ask most often before starting, answered directly.</p>
+          <div class="faq-list">
+            <details class="faq"><summary>Is the audit really free?<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p><strong>Yes — really free.</strong> The free SEO audit costs $0, needs no payment and no subscription, and comes with no obligation to hire me. It is a health check of your website with a clear list of top issues and what to fix first. You can use the findings yourself, give them to your own developer, or hire me to do the work — the choice is yours. The audit itself will never turn into a surprise bill.</p></div></details>
+            <details class="faq"><summary>Can I cancel anytime?<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p><strong>Yes.</strong> Monthly packages can be cancelled at any time. There is no lock-in period and no cancellation fee — you only pay while you choose to continue. Packages are structured as 6-month subscriptions because SEO needs time to show its effect, but that structure does not trap you: to cancel, just message me on email or WhatsApp, and work stops from the point we agree. You keep the audits, content, and reports already delivered.</p></div></details>
+            <details class="faq"><summary>Do you guarantee rankings?<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p><strong>No — and no honest SEO can.</strong> Rankings, indexing, and traffic are decided by search engines and AI platforms, not by me, so I cannot guarantee a specific position, a specific indexing date, or a specific traffic number. What I do guarantee is the work: white-hat, penalty-safe methods, no paid links, no link farms, useful content, and plain-word reporting — so your site is never put at risk by the way the work is done.</p></div></details>
+            <details class="faq"><summary>When do I pay?<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p>Payment is <strong>agreed before any work begins</strong> — the method, amount, and schedule are confirmed with you in writing first, so there are no surprise charges. Monthly packages are Basic $100/month, Standard $200/month, and Premium $300/month, paid monthly for as long as you continue. A custom quote is paid on the amount and schedule agreed for that quote. The free audit is never charged for.</p></div></details>
+            <details class="faq"><summary>What if I am not happy with the work?<span class="plus" aria-hidden="true">+</span></summary><div class="a"><p>Tell me directly — by email or WhatsApp — and tell me clearly what you expected and what feels wrong. I will look at it honestly with you: if agreed work was not done as agreed, I will put it right; if the concern is about how fast results are moving, I will explain what has been done, what the data shows, and what the next step should be. And you are never trapped: if you decide the service is not for you, you can cancel at any time with no lock-in and no cancellation fee.</p></div></details>
+          </div>
+
+          <h2>16. Questions about these terms</h2>
+          <p>If anything here is unclear, just ask me before we start. A short conversation now is always better than a misunderstanding later, and questions about price, cancellation, or results are welcome — they are exactly the questions a careful client should ask.</p>
           <div class="contact-line">
             <a class="btn btn-primary btn-sm" href="mailto:ameerusmanseo@gmail.com">Email Me</a>
             <a class="btn btn-ghost btn-sm" href="https://wa.me/923027103437" target="_blank" rel="noopener">WhatsApp Me</a>
