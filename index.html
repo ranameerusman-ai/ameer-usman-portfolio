@@ -474,7 +474,12 @@
 
     /* ---------- Multi-page routing ---------- */
     .page[hidden]{display:none !important}
-    .nav-links a.active{background:var(--chip);color:var(--ink)}
+    /* Active page link: navy pill with white text in light mode,
+       white pill with navy text in dark mode. The base .nav-links a
+       transition keeps the switch smooth. Applies to the desktop nav
+       and the mobile/tablet dropdown (same links). */
+    .nav-links a.active{background:var(--deep);color:#fff}
+    [data-theme="dark"] .nav-links a.active{background:#fff;color:var(--deep)}
     .page-head{padding:64px 0 4px;position:relative}
     .page-head h1{font-size:clamp(34px,5vw,50px);font-weight:800;margin-bottom:16px;max-width:16em}
     .page-head p{color:var(--muted);font-size:18px;line-height:1.65;margin:0;max-width:38em}
