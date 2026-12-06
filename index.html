@@ -182,21 +182,20 @@
     .nav-links a.btn-primary{color:#fff}
     [data-theme="dark"] .nav-links a.btn-primary{color:var(--deep)}
     .nav-links a.btn-primary:hover{background:var(--deep-2);color:#fff}
-    /* Hire Ameer (header CTA): NOT highlighted by default — transparent
+    /* Hire Ameer (header CTA): NEVER stays highlighted — transparent
        background, navy text in light mode (light text in dark mode) and a
-       subtle gold border so it still reads as the call-to-action. It takes
-       the active-nav highlight only while pressed (:active) and while the
-       visitor is on the Contact page (.active, set by the router). */
+       subtle gold border so it still reads as the call-to-action. It shows
+       the highlight only at the moment it is pressed (:active), then
+       returns to this default. The router never marks it active, so it
+       cannot highlight together with the Contact nav item. */
     .nav-links a.btn-hire{
       background:transparent;color:var(--deep);border-color:var(--amber);box-shadow:none;
     }
     [data-theme="dark"] .nav-links a.btn-hire{color:var(--ink)}
     .nav-links a.btn-hire:hover{background:var(--amber-soft);color:var(--deep)}
     [data-theme="dark"] .nav-links a.btn-hire:hover{background:var(--amber-soft);color:var(--ink)}
-    .nav-links a.btn-hire:active,
-    .nav-links a.btn-hire.active{background:var(--deep);color:#fff;border-color:var(--deep)}
-    [data-theme="dark"] .nav-links a.btn-hire:active,
-    [data-theme="dark"] .nav-links a.btn-hire.active{background:#fff;color:var(--deep);border-color:#fff}
+    .nav-links a.btn-hire:active{background:var(--deep);color:#fff;border-color:var(--deep)}
+    [data-theme="dark"] .nav-links a.btn-hire:active{background:#fff;color:var(--deep);border-color:#fff}
     .menu-btn{
       display:none;background:var(--chip);border:1px solid var(--line);border-radius:999px;
       width:44px;height:44px;cursor:pointer;align-items:center;justify-content:center;color:var(--ink);
@@ -493,8 +492,8 @@
        white pill with navy text in dark mode. The base .nav-links a
        transition keeps the switch smooth. Applies to the desktop nav
        and the mobile/tablet dropdown (same links). */
-    .nav-links a.active{background:var(--deep);color:#fff}
-    [data-theme="dark"] .nav-links a.active{background:#fff;color:var(--deep)}
+    .nav-links a.active:not(.btn-hire){background:var(--deep);color:#fff}
+    [data-theme="dark"] .nav-links a.active:not(.btn-hire){background:#fff;color:var(--deep)}
     .page-head{padding:64px 0 4px;position:relative}
     .page-head h1{font-size:clamp(34px,5vw,50px);font-weight:800;margin-bottom:16px;max-width:16em}
     .page-head p{color:var(--muted);font-size:18px;line-height:1.65;margin:0;max-width:38em}
@@ -2840,7 +2839,6 @@
       /* ---------- Multi-page routing (clean path URLs) ---------- */
       var pages = document.querySelectorAll(".page");
       var routeLinks = document.querySelectorAll("[data-route]");
-      var hireBtn = document.getElementById("hireBtn");
       /* The clean public path of every page. The Case Studies page keeps
          the internal key "work"; its public slug is /case-studies. */
       var pagePaths = {
@@ -3049,9 +3047,6 @@
           a.classList.toggle("active", on);
           if (on) { a.setAttribute("aria-current", "page"); } else { a.removeAttribute("aria-current"); }
         });
-        /* Hire Ameer leads to Contact: it carries the highlight only
-           while the visitor is on that page. */
-        if (hireBtn) hireBtn.classList.toggle("active", r.page === "contact");
         if (pageTitles[r.page]) document.title = pageTitles[r.page];
         if (r.page === "blog") {
           /* List view or single-article view; an article opens at the
