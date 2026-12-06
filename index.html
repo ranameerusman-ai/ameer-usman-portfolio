@@ -182,6 +182,21 @@
     .nav-links a.btn-primary{color:#fff}
     [data-theme="dark"] .nav-links a.btn-primary{color:var(--deep)}
     .nav-links a.btn-primary:hover{background:var(--deep-2);color:#fff}
+    /* Hire Ameer (header CTA): NOT highlighted by default — transparent
+       background, navy text in light mode (light text in dark mode) and a
+       subtle gold border so it still reads as the call-to-action. It takes
+       the active-nav highlight only while pressed (:active) and while the
+       visitor is on the Contact page (.active, set by the router). */
+    .nav-links a.btn-hire{
+      background:transparent;color:var(--deep);border-color:var(--amber);box-shadow:none;
+    }
+    [data-theme="dark"] .nav-links a.btn-hire{color:var(--ink)}
+    .nav-links a.btn-hire:hover{background:var(--amber-soft);color:var(--deep)}
+    [data-theme="dark"] .nav-links a.btn-hire:hover{background:var(--amber-soft);color:var(--ink)}
+    .nav-links a.btn-hire:active,
+    .nav-links a.btn-hire.active{background:var(--deep);color:#fff;border-color:var(--deep)}
+    [data-theme="dark"] .nav-links a.btn-hire:active,
+    [data-theme="dark"] .nav-links a.btn-hire.active{background:#fff;color:var(--deep);border-color:#fff}
     .menu-btn{
       display:none;background:var(--chip);border:1px solid var(--line);border-radius:999px;
       width:44px;height:44px;cursor:pointer;align-items:center;justify-content:center;color:var(--ink);
@@ -960,7 +975,7 @@
         <a href="/about" data-route="about">About</a>
         <a href="/blog" data-route="blog">Blog</a>
         <a href="/contact" data-route="contact">Contact</a>
-        <a class="btn btn-primary btn-sm" href="/contact">Hire Ameer</a>
+        <a class="btn btn-hire btn-sm" href="/contact" id="hireBtn">Hire Ameer</a>
       </nav>
     </div>
   </header>
@@ -2825,6 +2840,7 @@
       /* ---------- Multi-page routing (clean path URLs) ---------- */
       var pages = document.querySelectorAll(".page");
       var routeLinks = document.querySelectorAll("[data-route]");
+      var hireBtn = document.getElementById("hireBtn");
       /* The clean public path of every page. The Case Studies page keeps
          the internal key "work"; its public slug is /case-studies. */
       var pagePaths = {
@@ -3033,6 +3049,9 @@
           a.classList.toggle("active", on);
           if (on) { a.setAttribute("aria-current", "page"); } else { a.removeAttribute("aria-current"); }
         });
+        /* Hire Ameer leads to Contact: it carries the highlight only
+           while the visitor is on that page. */
+        if (hireBtn) hireBtn.classList.toggle("active", r.page === "contact");
         if (pageTitles[r.page]) document.title = pageTitles[r.page];
         if (r.page === "blog") {
           /* List view or single-article view; an article opens at the
