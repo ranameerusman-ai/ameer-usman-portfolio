@@ -768,6 +768,19 @@
     @media (max-width:960px){.profile-grid{grid-template-columns:1fr}.profile-photo{max-width:380px}}
     @media (max-width:680px){.blog-list{grid-template-columns:1fr}.post-card{padding:22px 20px}.article-pager{grid-template-columns:1fr}.pager-link.next{text-align:left;align-items:flex-start}.pager-empty{display:none}.post-head{padding:24px 22px 0}.post-full.featured .post-head{padding:24px 22px 20px}.post-body{padding:10px 22px 28px}}
 
+    /* ---------- Legal pages (Privacy Policy / Terms) ---------- */
+    .legal{max-width:800px}
+    .legal .updated{color:var(--faint);font-size:14.5px;font-weight:600;margin:0 0 34px}
+    .legal h2{font-size:22px;font-weight:800;margin:36px 0 10px}
+    .legal h2:first-of-type{margin-top:0}
+    .legal p{color:var(--muted);font-size:16px;line-height:1.7;margin:0 0 14px}
+    .legal p strong,.legal li strong{color:var(--ink)}
+    .legal ul{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:9px}
+    .legal li{font-size:15.5px;color:var(--muted);padding-left:26px;position:relative;line-height:1.6}
+    .legal li::before{content:"";position:absolute;left:2px;top:9px;width:8px;height:8px;border-radius:3px;background:var(--amber)}
+    .legal a{font-weight:600}
+    .legal .contact-line{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+
     /* ---------- Free Audit popup ---------- */
     body.modal-open{overflow:hidden}
     .modal-backdrop{
@@ -2357,6 +2370,149 @@
       </div>
     </section>
    </div><!-- /page-contact -->
+
+   <!-- ================= Page: Privacy Policy ================= -->
+   <div class="page" id="page-privacy" data-page="privacy" hidden>
+    <div class="page-head">
+      <div class="wrap">
+        <span class="label">Privacy</span>
+        <h1>Privacy Policy</h1>
+        <p>This page explains, in plain words, what information this website collects, why, and what you can do about it.</p>
+      </div>
+    </div>
+    <section aria-label="Privacy Policy">
+      <div class="wrap">
+        <div class="legal">
+          <p class="updated">Last updated: 7 December 2026</p>
+
+          <h2>Who runs this website</h2>
+          <p>This is the personal portfolio website of <strong>Ameer Usman</strong>, an SEO expert. When this policy says &ldquo;I&rdquo; or &ldquo;me&rdquo;, it means Ameer Usman. You can reach me any time at <a href="mailto:ameerusmanseo@gmail.com">ameerusmanseo@gmail.com</a> or on WhatsApp at <a href="https://wa.me/923027103437" target="_blank" rel="noopener">+92 302 7103437</a>.</p>
+
+          <h2>What information I collect</h2>
+          <p>This website has no sign-up, no login and no account creation. The only personal information I receive is what you choose to type into the <strong>Free Audit popup</strong> or the <strong>contact form</strong>:</p>
+          <ul>
+            <li>Your name</li>
+            <li>Your email address</li>
+            <li>Your WhatsApp number</li>
+            <li>Your website URL</li>
+            <li>Your business or niche</li>
+            <li>Your main goal</li>
+            <li>Your target keywords</li>
+            <li>The problem you are facing right now</li>
+            <li>Any message you write</li>
+          </ul>
+
+          <h2>How your information reaches me</h2>
+          <p>Nothing you type is stored on this website. When you press the send button, the form simply opens <strong>WhatsApp</strong> or <strong>your own email app</strong> with your details filled in, and the message comes straight to me. If you close the popup or the app without sending, nothing is sent and nothing is kept.</p>
+
+          <h2>How I use your information</h2>
+          <p>I use what you send me for one purpose only: to reply to you and to prepare your free audit or provide the services you asked about. I do <strong>not</strong> sell your information, I do not rent it out, and I do not share it with anyone for marketing.</p>
+
+          <h2>Your theme choice</h2>
+          <p>The site may remember your light or dark theme choice in your own browser, so the site looks the same when you come back. This stays on your device, is not sent to me, and you can clear it any time by clearing your browser data.</p>
+
+          <h2>Links to other services</h2>
+          <p>This site links out to other services — my social media profiles, WhatsApp and email. Once you leave this site, those services have their own privacy policies, and this policy no longer applies to what you do there.</p>
+
+          <h2>Asking for your information to be deleted</h2>
+          <p>Your messages live in my WhatsApp and email inbox. If you want me to delete them, just ask — send me an email or a WhatsApp message and I will delete your information and confirm when it is done.</p>
+
+          <h2>Changes to this policy</h2>
+          <p>If this policy changes, the updated version will be posted on this page with a new &ldquo;last updated&rdquo; date at the top.</p>
+
+          <h2>Questions</h2>
+          <p>Anything unclear? Ask me directly:</p>
+          <div class="contact-line">
+            <a class="btn btn-primary btn-sm" href="mailto:ameerusmanseo@gmail.com">Email Me</a>
+            <a class="btn btn-ghost btn-sm" href="https://wa.me/923027103437" target="_blank" rel="noopener">WhatsApp Me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+   </div><!-- /page-privacy -->
+
+   <!-- ================= Page: Terms & Conditions ================= -->
+   <div class="page" id="page-terms" data-page="terms" hidden>
+    <div class="page-head">
+      <div class="wrap">
+        <span class="label">Terms</span>
+        <h1>Terms &amp; Conditions</h1>
+        <p>These are the simple, honest terms that apply when you use this website or hire me for SEO work. No fine print tricks.</p>
+      </div>
+    </div>
+    <section aria-label="Terms and Conditions">
+      <div class="wrap">
+        <div class="legal">
+          <p class="updated">Last updated: 7 December 2026</p>
+
+          <h2>Who you are dealing with</h2>
+          <p>This website and all services on it are offered by <strong>Ameer Usman</strong>, an SEO expert. By using this website or hiring me, you agree to the terms below.</p>
+
+          <h2>Services offered</h2>
+          <p>I offer the following services:</p>
+          <ul>
+            <li>SEO (search engine optimization)</li>
+            <li>GEO — Generative Engine Optimization</li>
+            <li>AEO — Answer Engine Optimization</li>
+            <li>On-page SEO</li>
+            <li>Technical SEO</li>
+            <li>Semantic SEO</li>
+            <li>Content writing and publishing</li>
+            <li>E-commerce SEO</li>
+            <li>Local SEO</li>
+            <li>Web development</li>
+            <li>Link building and authority building</li>
+            <li>Social media marketing</li>
+          </ul>
+
+          <h2>The free audit</h2>
+          <p>The free SEO audit is completely free and comes with <strong>no obligation</strong>. You can take the findings and use them however you like, whether or not you hire me afterwards.</p>
+
+          <h2>Packages and prices</h2>
+          <ul>
+            <li><strong>Basic</strong> — $100/month</li>
+            <li><strong>Standard</strong> — $200/month</li>
+            <li><strong>Premium</strong> — $300/month</li>
+            <li><strong>Custom Quote</strong> — priced with the quote builder on the Services page, based on the services you select</li>
+          </ul>
+          <p>Whatever the package or quote, the <strong>final price is always confirmed with you before any work starts</strong>. There are no surprise charges.</p>
+
+          <h2>Cancel anytime — no lock-in</h2>
+          <p>Monthly packages can be cancelled at any time. There is no lock-in period and no cancellation fee. You only pay for the work while you choose to continue.</p>
+
+          <h2>Payment terms</h2>
+          <p>Payment method, amount and schedule are agreed between us <strong>before work begins</strong>, so everything is clear in writing from day one.</p>
+
+          <h2>An honest word about results</h2>
+          <p>SEO results — rankings, indexing and traffic — <strong>cannot be guaranteed</strong>, by me or by anyone. Search engines and AI platforms control their own results, and no honest SEO can promise a specific position. What I do guarantee is the work itself: everything is done with <strong>white-hat, penalty-safe methods</strong> — no paid links, no link farms, nothing that puts your website at risk.</p>
+
+          <h2>What I need from you</h2>
+          <p>Good results need a little help from your side. As a client, you agree to:</p>
+          <ul>
+            <li>Give accurate information about your business and website</li>
+            <li>Provide the access needed for the work (for example, website admin and Google Search Console)</li>
+            <li>Reply in reasonable time when a decision or approval is needed</li>
+          </ul>
+
+          <h2>Content and reports</h2>
+          <p>The content, audits and reports I deliver to you are yours to use for your own business. Please do not resell them as your own product or service.</p>
+
+          <h2>Liability</h2>
+          <p>If something goes wrong with a service, my total liability is limited to the fees you paid for that specific service.</p>
+
+          <h2>Changes to these terms</h2>
+          <p>These terms may be updated from time to time. The current version will always be on this page, with the &ldquo;last updated&rdquo; date at the top.</p>
+
+          <h2>Questions about these terms</h2>
+          <p>If anything here is unclear, just ask me before we start:</p>
+          <div class="contact-line">
+            <a class="btn btn-primary btn-sm" href="mailto:ameerusmanseo@gmail.com">Email Me</a>
+            <a class="btn btn-ghost btn-sm" href="https://wa.me/923027103437" target="_blank" rel="noopener">WhatsApp Me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+   </div><!-- /page-terms -->
   </main>
 
   <footer>
@@ -2371,7 +2527,7 @@
     </div>
     <div class="wrap foot">
       <span>© <span id="year">2026</span> Ameer Usman — SEO Expert. Built as a clean static site.</span>
-      <span><a href="/">Home</a> &nbsp;·&nbsp; <a href="/services">Services</a> &nbsp;·&nbsp; <a href="/case-studies">Case Studies</a> &nbsp;·&nbsp; <a href="/about">About</a> &nbsp;·&nbsp; <a href="/blog">Blog</a> &nbsp;·&nbsp; <a href="/contact">Contact</a></span>
+      <span><a href="/">Home</a> &nbsp;·&nbsp; <a href="/services">Services</a> &nbsp;·&nbsp; <a href="/case-studies">Case Studies</a> &nbsp;·&nbsp; <a href="/about">About</a> &nbsp;·&nbsp; <a href="/blog">Blog</a> &nbsp;·&nbsp; <a href="/contact">Contact</a> &nbsp;·&nbsp; <a href="/privacy-policy">Privacy Policy</a> &nbsp;·&nbsp; <a href="/terms">Terms &amp; Conditions</a></span>
     </div>
   </footer>
 
@@ -2483,7 +2639,9 @@
         work: "/case-studies",
         about: "/about",
         blog: "/blog",
-        contact: "/contact"
+        contact: "/contact",
+        privacy: "/privacy-policy",
+        terms: "/terms"
       };
       /* Path segment -> page key. "work" is the old slug: it still
          resolves so old links land on Case Studies, and the URL is then
@@ -2494,7 +2652,9 @@
         "case-studies": "work", "work": "work",
         "about": "about",
         "blog": "blog",
-        "contact": "contact"
+        "contact": "contact",
+        "privacy-policy": "privacy",
+        "terms": "terms"
       };
       /* In-page sections the old plain-hash links pointed at (#process,
          #faq, …) and the page each one lives on. */
@@ -2509,7 +2669,9 @@
         work: "Case Studies & Results | Ameer Usman — SEO Expert",
         about: "About Ameer Usman — SEO Expert | Process & Tools",
         blog: "Blog — SEO, GEO & AEO Notes | Ameer Usman",
-        contact: "Contact Ameer Usman — Free SEO Audit | SEO Expert"
+        contact: "Contact Ameer Usman — Free SEO Audit | SEO Expert",
+        privacy: "Privacy Policy | Ameer Usman — SEO Expert",
+        terms: "Terms & Conditions | Ameer Usman — SEO Expert"
       };
       /* The current page is tracked in routeState, not only in the URL:
          the page is shown inside an embedded viewer where changing the
